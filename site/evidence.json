@@ -1,0 +1,1662 @@
+{
+  "source": "n8n local webhook executions and two SQLite-backed REST services",
+  "n8n": "2.50.9",
+  "node": "v24.12.0",
+  "recordedAt": "2026-12-11T02:01:58Z",
+  "metrics": {
+    "accepted": 7,
+    "completed": 6,
+    "rejected": 1,
+    "meanBusinessSeconds": 3.84,
+    "meanApprovalSeconds": 0.129,
+    "manualRoleActions": 4,
+    "deliveryFailures": 4,
+    "dispatches": 26,
+    "retriesScheduled": 3,
+    "duplicatesBlocked": 1,
+    "withinSla": 6,
+    "terminal": 7,
+    "exceptionsRouted": 1,
+    "quarantinedJobs": 1
+  },
+  "scenarios": [
+    {
+      "scenario": "valid-admission",
+      "input": {
+        "key": "scenario-1",
+        "process": "admission",
+        "kind": "hire",
+        "subject": "SYN-0001",
+        "unit": "NORTH",
+        "area": "OPS"
+      },
+      "expected": "Five teams confirmed in dependency order; notification delivered",
+      "observed": {
+        "state": "completed",
+        "confirmedTargets": [
+          "hr",
+          "manager",
+          "it",
+          "facilities",
+          "training",
+          "notification"
+        ]
+      },
+      "wallSeconds": 3.608,
+      "history": {
+        "id": "864964f70d974bf28797d59d684d675c",
+        "process": "admission",
+        "kind": "hire",
+        "state": "completed",
+        "created": 1796954486.5996447,
+        "due": 1796954506.5996447,
+        "ended": 1796954489.401106,
+        "jobs": [
+          {
+            "id": "9ef6cf51d51d4b5aa9417857f670cb0f",
+            "target": "hr",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-9ef6cf51d51d4b5aa9417857f670cb0f"
+          },
+          {
+            "id": "e7632273de0e4c7c9c4b4480d86d7f85",
+            "target": "manager",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-e7632273de0e4c7c9c4b4480d86d7f85"
+          },
+          {
+            "id": "75e00e5159c74871b71aafdda019b73c",
+            "target": "it",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-75e00e5159c74871b71aafdda019b73c"
+          },
+          {
+            "id": "9a9ed6ff57684639b669eb388de7db67",
+            "target": "facilities",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-9a9ed6ff57684639b669eb388de7db67"
+          },
+          {
+            "id": "6208be561ccb4a438204511e584cb40c",
+            "target": "training",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-6208be561ccb4a438204511e584cb40c"
+          },
+          {
+            "id": "a19eb04ad99d44fb83163b2a74a8f10e",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-a19eb04ad99d44fb83163b2a74a8f10e"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "at": 1796954486.6008291,
+            "event": "state",
+            "current": "in_progress",
+            "previous": null
+          },
+          {
+            "seq": 2,
+            "at": 1796954486.6009867,
+            "event": "validated",
+            "area": "OPS",
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 3,
+            "at": 1796954486.6011999,
+            "event": "queued",
+            "target": "hr"
+          },
+          {
+            "seq": 4,
+            "at": 1796954487.2834022,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "hr"
+          },
+          {
+            "seq": 5,
+            "at": 1796954487.4603922,
+            "event": "applied",
+            "receipt": "rcpt-9ef6cf51d51d4b5aa9417857f670cb0f",
+            "target": "hr"
+          },
+          {
+            "seq": 6,
+            "at": 1796954487.460848,
+            "event": "queued",
+            "target": "manager"
+          },
+          {
+            "seq": 7,
+            "at": 1796954487.9153593,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "manager"
+          },
+          {
+            "seq": 8,
+            "at": 1796954487.964502,
+            "event": "applied",
+            "receipt": "rcpt-e7632273de0e4c7c9c4b4480d86d7f85",
+            "target": "manager"
+          },
+          {
+            "seq": 9,
+            "at": 1796954487.9647605,
+            "event": "queued",
+            "target": "it"
+          },
+          {
+            "seq": 10,
+            "at": 1796954487.9647918,
+            "event": "queued",
+            "target": "facilities"
+          },
+          {
+            "seq": 11,
+            "at": 1796954488.3826008,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "it"
+          },
+          {
+            "seq": 12,
+            "at": 1796954488.4373097,
+            "event": "applied",
+            "receipt": "rcpt-75e00e5159c74871b71aafdda019b73c",
+            "target": "it"
+          },
+          {
+            "seq": 13,
+            "at": 1796954488.8577912,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "facilities"
+          },
+          {
+            "seq": 14,
+            "at": 1796954488.9064667,
+            "event": "applied",
+            "receipt": "rcpt-9a9ed6ff57684639b669eb388de7db67",
+            "target": "facilities"
+          },
+          {
+            "seq": 15,
+            "at": 1796954488.90693,
+            "event": "queued",
+            "target": "training"
+          },
+          {
+            "seq": 16,
+            "at": 1796954489.3483949,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "training"
+          },
+          {
+            "seq": 17,
+            "at": 1796954489.4008186,
+            "event": "applied",
+            "receipt": "rcpt-6208be561ccb4a438204511e584cb40c",
+            "target": "training"
+          },
+          {
+            "seq": 18,
+            "at": 1796954489.4012098,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 19,
+            "at": 1796954489.4013681,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 20,
+            "at": 1796954489.8612583,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 21,
+            "at": 1796954489.9082558,
+            "event": "applied",
+            "receipt": "rcpt-a19eb04ad99d44fb83163b2a74a8f10e",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "9ef6cf51d51d4b5aa9417857f670cb0f",
+          "target": "hr",
+          "receipt": "rcpt-9ef6cf51d51d4b5aa9417857f670cb0f"
+        },
+        {
+          "id": "e7632273de0e4c7c9c4b4480d86d7f85",
+          "target": "manager",
+          "receipt": "rcpt-e7632273de0e4c7c9c4b4480d86d7f85"
+        },
+        {
+          "id": "75e00e5159c74871b71aafdda019b73c",
+          "target": "it",
+          "receipt": "rcpt-75e00e5159c74871b71aafdda019b73c"
+        },
+        {
+          "id": "9a9ed6ff57684639b669eb388de7db67",
+          "target": "facilities",
+          "receipt": "rcpt-9a9ed6ff57684639b669eb388de7db67"
+        },
+        {
+          "id": "6208be561ccb4a438204511e584cb40c",
+          "target": "training",
+          "receipt": "rcpt-6208be561ccb4a438204511e584cb40c"
+        },
+        {
+          "id": "a19eb04ad99d44fb83163b2a74a8f10e",
+          "target": "notification",
+          "receipt": "rcpt-a19eb04ad99d44fb83163b2a74a8f10e"
+        }
+      ],
+      "executions": [
+        {
+          "id": 1,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:27.028",
+          "stoppedAt": "2026-12-11 02:01:27.473"
+        },
+        {
+          "id": 2,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:27.896",
+          "stoppedAt": "2026-12-11 02:01:27.973"
+        },
+        {
+          "id": 3,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:28.363",
+          "stoppedAt": "2026-12-11 02:01:28.448"
+        },
+        {
+          "id": 4,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:28.837",
+          "stoppedAt": "2026-12-11 02:01:28.918"
+        },
+        {
+          "id": 5,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:29.327",
+          "stoppedAt": "2026-12-11 02:01:29.412"
+        },
+        {
+          "id": 6,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:29.841",
+          "stoppedAt": "2026-12-11 02:01:29.920"
+        }
+      ]
+    },
+    {
+      "scenario": "missing-fields",
+      "input": {
+        "key": "scenario-2",
+        "process": "admission",
+        "kind": "hire",
+        "subject": "SYN-0002",
+        "unit": "NORTH"
+      },
+      "expected": "422 with missing_fields; no request or effect",
+      "observed": {
+        "error": "missing_fields"
+      },
+      "wallSeconds": 0.172,
+      "history": null,
+      "effects": [],
+      "executions": []
+    },
+    {
+      "scenario": "duplicate",
+      "input": {
+        "key": "scenario-3",
+        "process": "service",
+        "kind": "certificate",
+        "subject": "SYN-0003",
+        "unit": "NORTH"
+      },
+      "expected": "Same request ID and effect; changed payload returns 409",
+      "observed": {
+        "sameRequest": true,
+        "changedPayload": "409 idempotency_conflict"
+      },
+      "wallSeconds": 0.817,
+      "history": {
+        "id": "3b15801f967f43e094c42936ae29d15b",
+        "process": "service",
+        "kind": "certificate",
+        "state": "completed",
+        "created": 1796954490.3893485,
+        "due": 1796954515.3893485,
+        "ended": 1796954490.528679,
+        "jobs": [
+          {
+            "id": "bf8599af96bb496dbec2d6aa96c14388",
+            "target": "documents",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-bf8599af96bb496dbec2d6aa96c14388"
+          },
+          {
+            "id": "e4909b8ea2a941418f563e44c364b07b",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-e4909b8ea2a941418f563e44c364b07b"
+          }
+        ],
+        "events": [
+          {
+            "seq": 22,
+            "at": 1796954490.3945768,
+            "event": "state",
+            "current": "in_progress",
+            "previous": null
+          },
+          {
+            "seq": 23,
+            "at": 1796954490.3947933,
+            "event": "validated",
+            "area": null,
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 24,
+            "at": 1796954490.3951058,
+            "event": "queued",
+            "target": "documents"
+          },
+          {
+            "seq": 25,
+            "at": 1796954490.4205675,
+            "event": "duplicate_blocked"
+          },
+          {
+            "seq": 26,
+            "at": 1796954490.4818223,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "documents"
+          },
+          {
+            "seq": 27,
+            "at": 1796954490.528395,
+            "event": "applied",
+            "receipt": "rcpt-bf8599af96bb496dbec2d6aa96c14388",
+            "target": "documents"
+          },
+          {
+            "seq": 28,
+            "at": 1796954490.5288126,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 29,
+            "at": 1796954490.5289924,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 30,
+            "at": 1796954490.9477475,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 31,
+            "at": 1796954490.998859,
+            "event": "applied",
+            "receipt": "rcpt-e4909b8ea2a941418f563e44c364b07b",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "bf8599af96bb496dbec2d6aa96c14388",
+          "target": "documents",
+          "receipt": "rcpt-bf8599af96bb496dbec2d6aa96c14388"
+        },
+        {
+          "id": "e4909b8ea2a941418f563e44c364b07b",
+          "target": "notification",
+          "receipt": "rcpt-e4909b8ea2a941418f563e44c364b07b"
+        }
+      ],
+      "executions": [
+        {
+          "id": 7,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:30.461",
+          "stoppedAt": "2026-12-11 02:01:30.539"
+        },
+        {
+          "id": 8,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:30.927",
+          "stoppedAt": "2026-12-11 02:01:31.010"
+        }
+      ]
+    },
+    {
+      "scenario": "approved",
+      "input": {
+        "key": "scenario-4",
+        "process": "movement",
+        "kind": "transfer",
+        "subject": "SYN-0004",
+        "unit": "NORTH",
+        "area": "SALES"
+      },
+      "expected": "Approval recorded before registration and notification",
+      "observed": {
+        "state": "completed",
+        "decision": "approve",
+        "manualInput": false
+      },
+      "wallSeconds": 1.053,
+      "history": {
+        "id": "d8b291fb83f84fefa919c72543427edc",
+        "process": "movement",
+        "kind": "transfer",
+        "state": "completed",
+        "created": 1796954491.235801,
+        "due": 1796954521.235801,
+        "ended": 1796954491.4387982,
+        "jobs": [
+          {
+            "id": "6e48fadbb8544400aee4752498581427",
+            "target": "movement-register",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-6e48fadbb8544400aee4752498581427"
+          },
+          {
+            "id": "e3c13319c3c44f328ce8090440ee971e",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-e3c13319c3c44f328ce8090440ee971e"
+          }
+        ],
+        "events": [
+          {
+            "seq": 32,
+            "at": 1796954491.2370846,
+            "event": "state",
+            "current": "awaiting_approval",
+            "previous": null
+          },
+          {
+            "seq": 33,
+            "at": 1796954491.2372608,
+            "event": "validated",
+            "area": "SALES",
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 34,
+            "at": 1796954491.2372952,
+            "event": "approval_routed",
+            "queue": "hrbp-north"
+          },
+          {
+            "seq": 35,
+            "at": 1796954491.3324475,
+            "event": "decision",
+            "decision": "approve",
+            "reason": "policy-met",
+            "role": "approver"
+          },
+          {
+            "seq": 36,
+            "at": 1796954491.3335333,
+            "event": "state",
+            "current": "in_progress",
+            "previous": "awaiting_approval"
+          },
+          {
+            "seq": 37,
+            "at": 1796954491.3337364,
+            "event": "queued",
+            "target": "movement-register"
+          },
+          {
+            "seq": 38,
+            "at": 1796954491.3854558,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "movement-register"
+          },
+          {
+            "seq": 39,
+            "at": 1796954491.4384227,
+            "event": "applied",
+            "receipt": "rcpt-6e48fadbb8544400aee4752498581427",
+            "target": "movement-register"
+          },
+          {
+            "seq": 40,
+            "at": 1796954491.4388583,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 41,
+            "at": 1796954491.4390135,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 42,
+            "at": 1796954491.9294841,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 43,
+            "at": 1796954492.009829,
+            "event": "applied",
+            "receipt": "rcpt-e3c13319c3c44f328ce8090440ee971e",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "6e48fadbb8544400aee4752498581427",
+          "target": "movement-register",
+          "receipt": "rcpt-6e48fadbb8544400aee4752498581427"
+        },
+        {
+          "id": "e3c13319c3c44f328ce8090440ee971e",
+          "target": "notification",
+          "receipt": "rcpt-e3c13319c3c44f328ce8090440ee971e"
+        }
+      ],
+      "executions": [
+        {
+          "id": 9,
+          "workflowId": "hrlabMovement01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:31.273",
+          "stoppedAt": "2026-12-11 02:01:31.300"
+        },
+        {
+          "id": 10,
+          "workflowId": "hrlabMovement01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:31.366",
+          "stoppedAt": "2026-12-11 02:01:31.450"
+        },
+        {
+          "id": 11,
+          "workflowId": "hrlabMovement01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:31.882",
+          "stoppedAt": "2026-12-11 02:01:32.026"
+        }
+      ]
+    },
+    {
+      "scenario": "rejected",
+      "input": {
+        "key": "scenario-5",
+        "process": "movement",
+        "kind": "transfer",
+        "subject": "SYN-0005",
+        "unit": "NORTH",
+        "area": "OPS"
+      },
+      "expected": "Rejection and notification, with no movement registration",
+      "observed": {
+        "state": "rejected",
+        "decision": "reject",
+        "manualInput": false
+      },
+      "wallSeconds": 0.586,
+      "history": {
+        "id": "d3d12841e46f4b8a8761d6d84508ec9b",
+        "process": "movement",
+        "kind": "transfer",
+        "state": "rejected",
+        "created": 1796954492.302845,
+        "due": 1796954522.302845,
+        "ended": 1796954492.465958,
+        "jobs": [
+          {
+            "id": "a1e4c759b6c845aba69e1d6211af7119",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-a1e4c759b6c845aba69e1d6211af7119"
+          }
+        ],
+        "events": [
+          {
+            "seq": 44,
+            "at": 1796954492.3081524,
+            "event": "state",
+            "current": "awaiting_approval",
+            "previous": null
+          },
+          {
+            "seq": 45,
+            "at": 1796954492.3083417,
+            "event": "validated",
+            "area": "OPS",
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 46,
+            "at": 1796954492.308373,
+            "event": "approval_routed",
+            "queue": "hrbp-north"
+          },
+          {
+            "seq": 47,
+            "at": 1796954492.4639986,
+            "event": "decision",
+            "decision": "reject",
+            "reason": "policy-denied",
+            "role": "approver"
+          },
+          {
+            "seq": 48,
+            "at": 1796954492.4661875,
+            "event": "state",
+            "current": "rejected",
+            "previous": "awaiting_approval"
+          },
+          {
+            "seq": 49,
+            "at": 1796954492.4666672,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 50,
+            "at": 1796954492.57424,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 51,
+            "at": 1796954492.6544552,
+            "event": "applied",
+            "receipt": "rcpt-a1e4c759b6c845aba69e1d6211af7119",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "a1e4c759b6c845aba69e1d6211af7119",
+          "target": "notification",
+          "receipt": "rcpt-a1e4c759b6c845aba69e1d6211af7119"
+        }
+      ],
+      "executions": [
+        {
+          "id": 12,
+          "workflowId": "hrlabMovement01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:32.376",
+          "stoppedAt": "2026-12-11 02:01:32.417"
+        },
+        {
+          "id": 13,
+          "workflowId": "hrlabMovement01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:32.544",
+          "stoppedAt": "2026-12-11 02:01:32.668"
+        }
+      ]
+    },
+    {
+      "scenario": "destination-unavailable",
+      "input": {
+        "key": "scenario-6",
+        "process": "admission",
+        "kind": "hire",
+        "subject": "SYN-0006",
+        "unit": "NORTH",
+        "area": "OPS"
+      },
+      "expected": "Three failing IT attempts, quarantine, SLA alert, audited recovery and completion",
+      "observed": {
+        "states": [
+          "in_progress",
+          "blocked",
+          "in_progress",
+          "completed"
+        ],
+        "partialEffectsRetained": true,
+        "slaAlertDelivered": true
+      },
+      "wallSeconds": 21.825,
+      "history": {
+        "id": "311eb9ee0b1d4c1691d74c49376cae0c",
+        "process": "admission",
+        "kind": "hire",
+        "state": "completed",
+        "created": 1796954492.9408128,
+        "due": 1796954512.9408128,
+        "ended": 1796954514.0451765,
+        "jobs": [
+          {
+            "id": "8b49843c4c074fa1905e3ac38d355398",
+            "target": "hr",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-8b49843c4c074fa1905e3ac38d355398"
+          },
+          {
+            "id": "feb0721f982642d6ae4637c70eeca56f",
+            "target": "manager",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-feb0721f982642d6ae4637c70eeca56f"
+          },
+          {
+            "id": "bca8a47d04ad4c9f80564f96b58eea4d",
+            "target": "it",
+            "state": "applied",
+            "attempts": 1,
+            "round": 1,
+            "receipt": "rcpt-bca8a47d04ad4c9f80564f96b58eea4d"
+          },
+          {
+            "id": "be70a5d705524ff09d433178a4e975d2",
+            "target": "facilities",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-be70a5d705524ff09d433178a4e975d2"
+          },
+          {
+            "id": "e74570e9bf0043daa5550b1a0d6d8c17",
+            "target": "sla-alert",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-e74570e9bf0043daa5550b1a0d6d8c17"
+          },
+          {
+            "id": "2a0f4614c0754bd6af2824d0ca836163",
+            "target": "training",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-2a0f4614c0754bd6af2824d0ca836163"
+          },
+          {
+            "id": "799e31c23940467bba6b9abd59f2a550",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-799e31c23940467bba6b9abd59f2a550"
+          }
+        ],
+        "events": [
+          {
+            "seq": 52,
+            "at": 1796954492.9430337,
+            "event": "state",
+            "current": "in_progress",
+            "previous": null
+          },
+          {
+            "seq": 53,
+            "at": 1796954492.943312,
+            "event": "validated",
+            "area": "OPS",
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 54,
+            "at": 1796954492.9437501,
+            "event": "queued",
+            "target": "hr"
+          },
+          {
+            "seq": 55,
+            "at": 1796954493.0228255,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "hr"
+          },
+          {
+            "seq": 56,
+            "at": 1796954493.0925283,
+            "event": "applied",
+            "receipt": "rcpt-8b49843c4c074fa1905e3ac38d355398",
+            "target": "hr"
+          },
+          {
+            "seq": 57,
+            "at": 1796954493.0932672,
+            "event": "queued",
+            "target": "manager"
+          },
+          {
+            "seq": 58,
+            "at": 1796954493.5448153,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "manager"
+          },
+          {
+            "seq": 59,
+            "at": 1796954493.5992317,
+            "event": "applied",
+            "receipt": "rcpt-feb0721f982642d6ae4637c70eeca56f",
+            "target": "manager"
+          },
+          {
+            "seq": 60,
+            "at": 1796954493.5997374,
+            "event": "queued",
+            "target": "it"
+          },
+          {
+            "seq": 61,
+            "at": 1796954493.599801,
+            "event": "queued",
+            "target": "facilities"
+          },
+          {
+            "seq": 62,
+            "at": 1796954494.0222647,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "it"
+          },
+          {
+            "seq": 63,
+            "at": 1796954494.0624466,
+            "event": "delivery_failed",
+            "reason": "unavailable",
+            "target": "it"
+          },
+          {
+            "seq": 64,
+            "at": 1796954494.0641522,
+            "event": "retry_scheduled",
+            "delay_s": 1,
+            "target": "it"
+          },
+          {
+            "seq": 65,
+            "at": 1796954494.4873714,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "facilities"
+          },
+          {
+            "seq": 66,
+            "at": 1796954494.536499,
+            "event": "applied",
+            "receipt": "rcpt-be70a5d705524ff09d433178a4e975d2",
+            "target": "facilities"
+          },
+          {
+            "seq": 67,
+            "at": 1796954495.383706,
+            "event": "dispatch",
+            "attempt": 2,
+            "round": 0,
+            "target": "it"
+          },
+          {
+            "seq": 68,
+            "at": 1796954495.421383,
+            "event": "delivery_failed",
+            "reason": "unavailable",
+            "target": "it"
+          },
+          {
+            "seq": 69,
+            "at": 1796954495.4227204,
+            "event": "retry_scheduled",
+            "delay_s": 2,
+            "target": "it"
+          },
+          {
+            "seq": 70,
+            "at": 1796954497.5950418,
+            "event": "dispatch",
+            "attempt": 3,
+            "round": 0,
+            "target": "it"
+          },
+          {
+            "seq": 71,
+            "at": 1796954497.6205993,
+            "event": "delivery_failed",
+            "reason": "unavailable",
+            "target": "it"
+          },
+          {
+            "seq": 72,
+            "at": 1796954497.6216078,
+            "event": "quarantined",
+            "target": "it"
+          },
+          {
+            "seq": 73,
+            "at": 1796954497.6217227,
+            "event": "state",
+            "current": "blocked",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 74,
+            "at": 1796954513.0381203,
+            "event": "sla_breached"
+          },
+          {
+            "seq": 75,
+            "at": 1796954513.0388246,
+            "event": "queued",
+            "target": "sla-alert"
+          },
+          {
+            "seq": 76,
+            "at": 1796954513.4661517,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "sla-alert"
+          },
+          {
+            "seq": 77,
+            "at": 1796954513.4989405,
+            "event": "applied",
+            "receipt": "rcpt-e74570e9bf0043daa5550b1a0d6d8c17",
+            "target": "sla-alert"
+          },
+          {
+            "seq": 78,
+            "at": 1796954513.552259,
+            "event": "manual_recovery",
+            "role": "operator",
+            "target": "it"
+          },
+          {
+            "seq": 79,
+            "at": 1796954513.5523815,
+            "event": "state",
+            "current": "in_progress",
+            "previous": "blocked"
+          },
+          {
+            "seq": 80,
+            "at": 1796954513.5854075,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 1,
+            "target": "it"
+          },
+          {
+            "seq": 81,
+            "at": 1796954513.6227648,
+            "event": "applied",
+            "receipt": "rcpt-bca8a47d04ad4c9f80564f96b58eea4d",
+            "target": "it"
+          },
+          {
+            "seq": 82,
+            "at": 1796954513.6231234,
+            "event": "queued",
+            "target": "training"
+          },
+          {
+            "seq": 83,
+            "at": 1796954514.0168467,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "training"
+          },
+          {
+            "seq": 84,
+            "at": 1796954514.0450737,
+            "event": "applied",
+            "receipt": "rcpt-2a0f4614c0754bd6af2824d0ca836163",
+            "target": "training"
+          },
+          {
+            "seq": 85,
+            "at": 1796954514.0452106,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 86,
+            "at": 1796954514.0452764,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 87,
+            "at": 1796954514.4539335,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 88,
+            "at": 1796954514.4842849,
+            "event": "applied",
+            "receipt": "rcpt-799e31c23940467bba6b9abd59f2a550",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "8b49843c4c074fa1905e3ac38d355398",
+          "target": "hr",
+          "receipt": "rcpt-8b49843c4c074fa1905e3ac38d355398"
+        },
+        {
+          "id": "feb0721f982642d6ae4637c70eeca56f",
+          "target": "manager",
+          "receipt": "rcpt-feb0721f982642d6ae4637c70eeca56f"
+        },
+        {
+          "id": "be70a5d705524ff09d433178a4e975d2",
+          "target": "facilities",
+          "receipt": "rcpt-be70a5d705524ff09d433178a4e975d2"
+        },
+        {
+          "id": "e74570e9bf0043daa5550b1a0d6d8c17",
+          "target": "sla-alert",
+          "receipt": "rcpt-e74570e9bf0043daa5550b1a0d6d8c17"
+        },
+        {
+          "id": "bca8a47d04ad4c9f80564f96b58eea4d",
+          "target": "it",
+          "receipt": "rcpt-bca8a47d04ad4c9f80564f96b58eea4d"
+        },
+        {
+          "id": "2a0f4614c0754bd6af2824d0ca836163",
+          "target": "training",
+          "receipt": "rcpt-2a0f4614c0754bd6af2824d0ca836163"
+        },
+        {
+          "id": "799e31c23940467bba6b9abd59f2a550",
+          "target": "notification",
+          "receipt": "rcpt-799e31c23940467bba6b9abd59f2a550"
+        }
+      ],
+      "executions": [
+        {
+          "id": 14,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:33.005",
+          "stoppedAt": "2026-12-11 02:01:33.105"
+        },
+        {
+          "id": 15,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:33.512",
+          "stoppedAt": "2026-12-11 02:01:33.611"
+        },
+        {
+          "id": 16,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:34.004",
+          "stoppedAt": "2026-12-11 02:01:34.074"
+        },
+        {
+          "id": 17,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:34.467",
+          "stoppedAt": "2026-12-11 02:01:34.546"
+        },
+        {
+          "id": 18,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:34.953",
+          "stoppedAt": "2026-12-11 02:01:34.974"
+        },
+        {
+          "id": 19,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:35.367",
+          "stoppedAt": "2026-12-11 02:01:35.431"
+        },
+        {
+          "id": 20,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:35.849",
+          "stoppedAt": "2026-12-11 02:01:35.884"
+        },
+        {
+          "id": 21,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:36.295",
+          "stoppedAt": "2026-12-11 02:01:36.333"
+        },
+        {
+          "id": 22,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:36.731",
+          "stoppedAt": "2026-12-11 02:01:36.752"
+        },
+        {
+          "id": 23,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:37.136",
+          "stoppedAt": "2026-12-11 02:01:37.172"
+        },
+        {
+          "id": 24,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:37.581",
+          "stoppedAt": "2026-12-11 02:01:37.630"
+        },
+        {
+          "id": 25,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:53.027",
+          "stoppedAt": "2026-12-11 02:01:53.048"
+        },
+        {
+          "id": 26,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:53.419",
+          "stoppedAt": "2026-12-11 02:01:53.505"
+        },
+        {
+          "id": 27,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:53.572",
+          "stoppedAt": "2026-12-11 02:01:53.631"
+        },
+        {
+          "id": 28,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:54.006",
+          "stoppedAt": "2026-12-11 02:01:54.051"
+        },
+        {
+          "id": 29,
+          "workflowId": "hrlabAdmission01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:54.442",
+          "stoppedAt": "2026-12-11 02:01:54.492"
+        }
+      ]
+    },
+    {
+      "scenario": "timeout-recovery",
+      "input": {
+        "key": "scenario-7",
+        "process": "service",
+        "kind": "cost-center",
+        "subject": "SYN-0007",
+        "unit": "NORTH"
+      },
+      "expected": "Remote commit, timeout, retry with the same ID, one finance effect",
+      "observed": {
+        "state": "completed",
+        "failure": "timeout",
+        "attempts": 2,
+        "singleFinanceEffect": true
+      },
+      "wallSeconds": 3.097,
+      "history": {
+        "id": "0ade445315f340808a190080c992632e",
+        "process": "service",
+        "kind": "cost-center",
+        "state": "completed",
+        "created": 1796954514.7751887,
+        "due": 1796954539.7751887,
+        "ended": 1796954517.127055,
+        "jobs": [
+          {
+            "id": "acd83cb835c440e4a3342a0f6032752a",
+            "target": "finance",
+            "state": "applied",
+            "attempts": 2,
+            "round": 0,
+            "receipt": "rcpt-acd83cb835c440e4a3342a0f6032752a"
+          },
+          {
+            "id": "4710d441fa1743d3a891192422f4d4b1",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-4710d441fa1743d3a891192422f4d4b1"
+          }
+        ],
+        "events": [
+          {
+            "seq": 89,
+            "at": 1796954514.775999,
+            "event": "state",
+            "current": "in_progress",
+            "previous": null
+          },
+          {
+            "seq": 90,
+            "at": 1796954514.7761087,
+            "event": "validated",
+            "area": null,
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 91,
+            "at": 1796954514.776273,
+            "event": "queued",
+            "target": "finance"
+          },
+          {
+            "seq": 92,
+            "at": 1796954514.842186,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "finance"
+          },
+          {
+            "seq": 93,
+            "at": 1796954515.8966956,
+            "event": "delivery_failed",
+            "reason": "timeout",
+            "target": "finance"
+          },
+          {
+            "seq": 94,
+            "at": 1796954515.901191,
+            "event": "retry_scheduled",
+            "delay_s": 1,
+            "target": "finance"
+          },
+          {
+            "seq": 95,
+            "at": 1796954517.0986698,
+            "event": "dispatch",
+            "attempt": 2,
+            "round": 0,
+            "target": "finance"
+          },
+          {
+            "seq": 96,
+            "at": 1796954517.1268547,
+            "event": "applied",
+            "receipt": "rcpt-acd83cb835c440e4a3342a0f6032752a",
+            "target": "finance"
+          },
+          {
+            "seq": 97,
+            "at": 1796954517.1271365,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 98,
+            "at": 1796954517.1272583,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 99,
+            "at": 1796954517.5584083,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 100,
+            "at": 1796954517.5913696,
+            "event": "applied",
+            "receipt": "rcpt-4710d441fa1743d3a891192422f4d4b1",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "acd83cb835c440e4a3342a0f6032752a",
+          "target": "finance",
+          "receipt": "rcpt-acd83cb835c440e4a3342a0f6032752a"
+        },
+        {
+          "id": "4710d441fa1743d3a891192422f4d4b1",
+          "target": "notification",
+          "receipt": "rcpt-4710d441fa1743d3a891192422f4d4b1"
+        }
+      ],
+      "executions": [
+        {
+          "id": 30,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:54.831",
+          "stoppedAt": "2026-12-11 02:01:55.907"
+        },
+        {
+          "id": 31,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:56.293",
+          "stoppedAt": "2026-12-11 02:01:56.303"
+        },
+        {
+          "id": 32,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:56.705",
+          "stoppedAt": "2026-12-11 02:01:56.716"
+        },
+        {
+          "id": 33,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:57.086",
+          "stoppedAt": "2026-12-11 02:01:57.134"
+        },
+        {
+          "id": 34,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:57.548",
+          "stoppedAt": "2026-12-11 02:01:57.599"
+        }
+      ]
+    },
+    {
+      "scenario": "exception-review",
+      "input": {
+        "key": "scenario-8",
+        "process": "service",
+        "kind": "other",
+        "subject": "SYN-0008",
+        "unit": "NORTH"
+      },
+      "expected": "Review queue, authorized routing and completion",
+      "observed": {
+        "states": [
+          "in_review",
+          "in_progress",
+          "completed"
+        ],
+        "manualInput": false
+      },
+      "wallSeconds": 0.756,
+      "history": {
+        "id": "faaca48a4cfd48f1b7726f0f035eeb2a",
+        "process": "service",
+        "kind": "other",
+        "state": "completed",
+        "created": 1796954517.849149,
+        "due": 1796954542.849149,
+        "ended": 1796954517.967673,
+        "jobs": [
+          {
+            "id": "0e57c25ff65b4ce6b9c165e5444fbd80",
+            "target": "records",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-0e57c25ff65b4ce6b9c165e5444fbd80"
+          },
+          {
+            "id": "8fd3fdbfa9d742d69b636b0bd0b494ea",
+            "target": "notification",
+            "state": "applied",
+            "attempts": 1,
+            "round": 0,
+            "receipt": "rcpt-8fd3fdbfa9d742d69b636b0bd0b494ea"
+          }
+        ],
+        "events": [
+          {
+            "seq": 101,
+            "at": 1796954517.8499749,
+            "event": "state",
+            "current": "in_review",
+            "previous": null
+          },
+          {
+            "seq": 102,
+            "at": 1796954517.8500898,
+            "event": "validated",
+            "area": null,
+            "policy": "synthetic-v1",
+            "unit": "NORTH"
+          },
+          {
+            "seq": 103,
+            "at": 1796954517.8501127,
+            "event": "review_routed",
+            "queue": "service-review"
+          },
+          {
+            "seq": 104,
+            "at": 1796954517.8838642,
+            "event": "decision",
+            "decision": "route-records",
+            "reason": "reviewed",
+            "role": "reviewer"
+          },
+          {
+            "seq": 105,
+            "at": 1796954517.884781,
+            "event": "state",
+            "current": "in_progress",
+            "previous": "in_review"
+          },
+          {
+            "seq": 106,
+            "at": 1796954517.884967,
+            "event": "queued",
+            "target": "records"
+          },
+          {
+            "seq": 107,
+            "at": 1796954517.9377894,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "records"
+          },
+          {
+            "seq": 108,
+            "at": 1796954517.967448,
+            "event": "applied",
+            "receipt": "rcpt-0e57c25ff65b4ce6b9c165e5444fbd80",
+            "target": "records"
+          },
+          {
+            "seq": 109,
+            "at": 1796954517.967752,
+            "event": "state",
+            "current": "completed",
+            "previous": "in_progress"
+          },
+          {
+            "seq": 110,
+            "at": 1796954517.9678779,
+            "event": "queued",
+            "target": "notification"
+          },
+          {
+            "seq": 111,
+            "at": 1796954518.360444,
+            "event": "dispatch",
+            "attempt": 1,
+            "round": 0,
+            "target": "notification"
+          },
+          {
+            "seq": 112,
+            "at": 1796954518.3903637,
+            "event": "applied",
+            "receipt": "rcpt-8fd3fdbfa9d742d69b636b0bd0b494ea",
+            "target": "notification"
+          }
+        ]
+      },
+      "effects": [
+        {
+          "id": "0e57c25ff65b4ce6b9c165e5444fbd80",
+          "target": "records",
+          "receipt": "rcpt-0e57c25ff65b4ce6b9c165e5444fbd80"
+        },
+        {
+          "id": "8fd3fdbfa9d742d69b636b0bd0b494ea",
+          "target": "notification",
+          "receipt": "rcpt-8fd3fdbfa9d742d69b636b0bd0b494ea"
+        }
+      ],
+      "executions": [
+        {
+          "id": 35,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:57.928",
+          "stoppedAt": "2026-12-11 02:01:57.976"
+        },
+        {
+          "id": 36,
+          "workflowId": "hrlabService01",
+          "status": "success",
+          "mode": "webhook",
+          "startedAt": "2026-12-11 02:01:58.349",
+          "stoppedAt": "2026-12-11 02:01:58.396"
+        }
+      ]
+    }
+  ]
+}

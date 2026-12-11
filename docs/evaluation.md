@@ -2,16 +2,27 @@
 
 O [relatório de execução](../site/evidence.json) contém a solicitação sintética, o resultado esperado, a observação, os eventos intermediários, as tarefas, os recibos de destino e o vínculo com o identificador de execução no SQLite do n8n. Os horários e IDs são gerados durante a execução. Ausência de eventos de n8n em entradas rejeitadas é esperada.
 
-| Caso | Resultado que o teste exige |
-| --- | --- |
-| Admissão válida | Cinco equipes confirmam tarefas na ordem de dependências e a notificação é entregue |
-| Campos ausentes | HTTP 422 antes da abertura da solicitação |
-| Solicitação duplicada | Reenvio devolve o mesmo ID; alteração com a mesma chave retorna 409 |
-| Aprovação | Decisão autorizada libera registro sintético e notificação |
-| Recusa | Decisão encerra o pedido; apenas a notificação é enviada |
-| Destino indisponível | TI esgota retentativas; Facilities permanece confirmado; retomada libera Treinamento |
-| Timeout depois do efeito | O segundo envio recupera o recibo de Financeiro e preserva um único efeito |
-| Triagem de exceção | O pedido aguarda revisão, segue para Cadastro e é concluído |
+Em 10/12/2026, os oito testes integrados passaram em n8n Community 2.50.9 e Node.js 24.12.0 no Windows. Foram registradas 36 execuções nos três workflows. A coluna final conta também despachos que constataram fila vazia ou tarefa ainda em espera.
+
+| Caso | Resultado observado | Execuções n8n |
+| --- | --- | ---: |
+| Admissão válida | Cinco equipes confirmaram tarefas na ordem correta e a notificação foi entregue | 6 |
+| Campos ausentes | HTTP 422 antes da abertura da solicitação | 0 |
+| Solicitação duplicada | Reenvio devolveu o mesmo ID. Alteração com a mesma chave retornou 409 | 2 |
+| Aprovação | Decisão em papel autorizado liberou registro sintético e notificação | 3 |
+| Recusa | Decisão encerrou o pedido. O destino recebeu apenas a notificação | 2 |
+| Destino indisponível | TI foi para quarentena após três falhas. Facilities permaneceu confirmado. Alerta de SLA foi entregue e a retomada liberou Treinamento | 16 |
+| Timeout depois do efeito | A segunda tentativa recuperou o recibo de Financeiro e preservou um único efeito | 5 |
+| Triagem de exceção | O pedido aguardou revisão, seguiu para Cadastro e foi concluído | 2 |
+
+Foram concluídas seis das sete solicitações aceitas. Uma foi recusada. Seis encerramentos respeitaram o SLA. O tempo médio até encerramento foi de 3,840 s e a espera média pela aprovação simulada foi de 0,129 s. Houve quatro falhas em 26 entregas tentadas, três retentativas agendadas, quatro ações em papéis humanos, uma duplicidade bloqueada, uma exceção roteada e uma quarentena.
+
+O CLI do n8n reexportou os três workflows publicados. Nomes, nós, conexões e configurações corresponderam aos JSONs versionados. A comparação e a inspeção dos JSONs verificaram referências de credenciais por ID e URLs exclusivamente de loopback.
+
+- [Captura desktop](../evidence/desktop.png) e [captura mobile](../evidence/mobile.png)
+- [Painel com as evidências registradas do n8n](../evidence/recorded-n8n.png)
+- [Vídeo demonstrativo](../evidence/demonstracao.webm)
+- [Relatório de navegador](../evidence/browser-checks.json)
 
 ## Indicadores reproduzíveis
 
@@ -31,3 +42,5 @@ A classificação determinística usa categorias explícitas, campos fechados e 
 ## Escopo de validação
 
 Os testes de Python exercitam contratos, autenticação por papel, IDs manipulados, tamanho e formato de entrada, exclusão de dados inesperados, concorrência de solicitação, concorrência de efeito, lease, rotação de tentativas, quarentena, recuperação limitada, alerta de SLA e integridade dos workflows. O teste simples de desempenho envia 100 solicitações em SQLite. O teste de navegador verifica a interação, foco, responsividade, erros de JavaScript e regras automáticas de acessibilidade. A varredura automática cobre parte dos critérios WCAG.
+
+Resultado local: oito testes de Python, oito testes de cenários JavaScript e verificações Chromium em 1440 px e 390 px. O axe-core não detectou violações nas duas páginas nos tamanhos testados. Os testes não substituem avaliação humana de acessibilidade. A configuração de CI executa os testes e valida os workflows no runner padrão antes do deploy.
