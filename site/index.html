@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratório de operações de RH com workflows n8n, integrações locais e simulação pública.">
+  <title>HR Workflow Automation Lab | Gabriel Santa Rosa</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="./"><span aria-hidden="true">HR</span> Workflow Automation Lab</a>
+    <nav aria-label="Navegação principal">
+      <a href="#simulacao">Simulação</a><a href="#evidencias">Evidências</a><a href="case.html">Estudo de caso</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">PORTFÓLIO APLICADO / GABRIEL SANTA ROSA</p>
+      <h1 id="title">Operações de RH<br>com rastreabilidade.</h1>
+      <p>Três processos sintéticos para acompanhar solicitações entre sistemas, registrar aprovações e recuperar falhas.</p>
+      <a class="button primary" href="#simulacao">Experimentar cenários <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="band" aria-labelledby="flow-title">
+      <h2 id="flow-title">Processos</h2>
+      <div class="flows">
+        <article><h3>Movimentação interna</h3><p>Validação → Política → Aprovação → Registro → Notificação</p></article>
+        <article><h3>Preparação de admissão</h3><p>RH → Gestor → TI e Facilities → Treinamento → Fechamento</p></article>
+        <article><h3>Serviços de RH</h3><p>Validação → Classificação por regras → Fila ou revisão → Conclusão</p></article>
+      </div>
+    </section>
+    <section id="simulacao" aria-labelledby="sim-title">
+      <p class="kicker">SIMULAÇÃO DETERMINÍSTICA NO NAVEGADOR</p>
+      <h2 id="sim-title">Mesa de operações</h2>
+      <p>A simulação usa JavaScript local. As execuções do n8n são registradas na seção de evidências.</p>
+      <div class="workspace">
+        <div class="controls">
+          <label for="scenario">Cenário</label>
+          <select id="scenario"></select>
+          <p id="summary"></p>
+          <div class="actions">
+            <button id="next" class="primary" type="button">Avançar etapa</button>
+            <button id="reset" type="button">Reiniciar</button>
+          </div>
+          <div class="actions" id="decisions" hidden>
+            <button id="approve" type="button"></button>
+            <button id="reject" type="button">Recusar</button>
+          </div>
+        </div>
+        <div class="console">
+          <div class="console-head"><h3>Histórico de eventos</h3><p role="status" id="state">Aguardando início</p></div>
+          <ol id="timeline"><li>Avance para enviar a solicitação.</li></ol>
+        </div>
+      </div>
+    </section>
+    <section id="evidencias" aria-labelledby="evidence-title">
+      <p class="kicker">REGISTRO DE EXECUÇÃO LOCAL</p>
+      <h2 id="evidence-title">Evidências do n8n</h2>
+      <p id="evidence-note" role="status">Carregando o relatório de testes.</p>
+      <dl class="metrics" id="metrics"></dl>
+      <div class="evidence" id="evidence"></div>
+    </section>
+    <section class="band" aria-labelledby="control-title">
+      <h2 id="control-title">Controles operacionais</h2>
+      <div class="flows">
+        <article><h3>Decisão humana</h3><p>Movimentações exigem aprovação. Exceções de serviço aguardam revisão.</p></article>
+        <article><h3>Entrega idempotente</h3><p>O destino reutiliza o recibo quando recebe o mesmo identificador de tarefa.</p></article>
+        <article><h3>Retomada controlada</h3><p>Até três tentativas automáticas por rodada. A quarentena exige intervenção de um operador.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Gabriel Santa Rosa · Portfólio pessoal</span><span>Dados sintéticos · Sem modelos de IA</span></footer>
+</body>
+</html>

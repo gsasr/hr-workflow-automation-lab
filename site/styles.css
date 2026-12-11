@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --ink: #172526;
+  --muted: #475d5e;
+  --paper: #f6f5ee;
+  --white: #fff;
+  --teal: #005e54;
+  --lime: #d5f487;
+  --border: #c6d1ca;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .2em; }
+button, select { font: inherit; }
+button, .button, select { min-height: 44px; }
+button, .button {
+  display: inline-flex; align-items: center; gap: .75rem; border: 1px solid var(--border);
+  padding: .63rem .9rem; font-weight: 650; border-radius: .4rem; text-decoration: none;
+  background: var(--white); color: var(--ink); cursor: pointer;
+}
+.primary { background: var(--teal); border-color: var(--teal); color: var(--white); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid #946000; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: .5rem; top: .5rem; transform: translateY(-200%); background: var(--white); padding: .6rem; }
+.skip:focus { transform: none; }
+.top, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 5vw, 5rem); }
+.top { background: var(--white); border-bottom: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; text-decoration: none; }
+.brand span { background: var(--teal); color: var(--white); padding: .35rem .5rem; border-radius: .3rem; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+nav a { font-weight: 650; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+section { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 7vw, 7rem); }
+.hero { background: #112e2c; color: var(--white); }
+.hero .primary { background: var(--lime); color: #152918; border-color: var(--lime); }
+.hero > p:not(.kicker) { max-width: 46ch; color: #e1eee5; }
+.kicker { margin: 0 0 .6rem; font: 700 .73rem/1.5 ui-monospace, monospace; letter-spacing: .09em; color: var(--teal); }
+.hero .kicker { color: var(--lime); }
+h1, h2, h3 { margin: 0; line-height: 1.08; }
+h1 { font-size: clamp(2.55rem, 7.5vw, 6.25rem); letter-spacing: -.065em; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.035em; }
+h3 { font-size: 1.05rem; }
+p { margin: .8rem 0 1rem; }
+.band { background: #e8eee7; }
+.flows, .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.flows article, .controls, .console, .metrics div, details { border: 1px solid var(--border); background: var(--white); border-radius: .6rem; padding: 1.1rem; }
+.flows p { color: var(--muted); margin-bottom: 0; }
+.workspace { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr); gap: 1rem; }
+.controls label { display: block; font-weight: 700; margin-bottom: .4rem; }
+select { border: 1px solid #68867e; background: var(--white); color: var(--ink); border-radius: .4rem; padding: .35rem; width: 100%; }
+.actions, .console-head { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.actions + .actions { margin-top: .6rem; }
+.console-head { justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: .55rem; }
+#state { margin: 0; padding: .25rem .6rem; border-radius: .4rem; color: #124b3c; background: #e6f0e8; font-size: .88rem; font-weight: 730; }
+#timeline { padding-left: 1.7rem; margin-bottom: .25rem; }
+li { margin: .34rem 0; }
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.metrics dd { margin: .15rem 0 0; font-size: 1.4rem; font-weight: 750; overflow-wrap: anywhere; }
+.metrics dt { font-size: .88rem; color: var(--muted); }
+.evidence { display: grid; gap: .55rem; }
+summary { cursor: pointer; font-weight: 700; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .84rem; }
+footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .86rem; flex-wrap: wrap; }
+.article { max-width: 75ch; margin: auto; padding: 2.5rem 1rem; }
+.article h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.article h2 { margin-top: 1.7rem; font-size: 1.4rem; }
+@media (max-width: 720px) {
+  .top { align-items: flex-start; flex-direction: column; }
+  .flows, .workspace { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

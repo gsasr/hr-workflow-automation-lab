@@ -1,0 +1,225 @@
+{
+  "id": "hrlabService01",
+  "name": "HR Lab | HR service desk",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hrlab-service",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a2547f04-7493-511c-9b0e-059fede2dc62",
+      "name": "Dispatch tick",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hrlabDispatch001",
+          "name": "HR Lab dispatcher"
+        }
+      },
+      "webhookId": "hrlab-service"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/claim/service",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "id": "f360aca7-2635-5e2b-8cb7-abff6df8d62f",
+      "name": "Claim durable job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hrlabWorkerCred01",
+          "name": "HR Lab worker"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "claimed",
+              "leftValue": "={{ $json.claimed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "093b948e-6388-59ef-8f22-b74bd1299ef9",
+      "name": "Job available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8766/effects",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { jobId: $json.jobId, requestId: $json.requestId, target: $json.target } }}",
+        "options": {
+          "timeout": 1000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "8fd90a84-0d2e-5fe3-a849-3a1c86fe9541",
+      "name": "Apply synthetic effect",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hrlabWorkerCred01",
+          "name": "HR Lab worker"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/finish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { jobId: $('Claim durable job').first().json.jobId, lease: $('Claim durable job').first().json.lease, outcome: $json.statusCode === 200 ? 'ok' : /timed?\\s*out|timeout|ETIMEDOUT|ECONNABORTED/i.test(JSON.stringify($json.error || '')) ? 'timeout' : $json.statusCode >= 400 && $json.statusCode < 500 ? 'destination-rejected' : 'unavailable', receipt: $json.body?.receipt || '' } }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "id": "a53cd278-b3e3-593b-a040-907a02060c22",
+      "name": "Reconcile outcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "hrlabWorkerCred01",
+          "name": "HR Lab worker"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "811df11f-0096-5815-adc4-599066d3777c",
+      "name": "Queue is idle",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        720,
+        180
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Dispatch tick": {
+      "main": [
+        [
+          {
+            "node": "Claim durable job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim durable job": {
+      "main": [
+        [
+          {
+            "node": "Job available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job available?": {
+      "main": [
+        [
+          {
+            "node": "Apply synthetic effect",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue is idle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply synthetic effect": {
+      "main": [
+        [
+          {
+            "node": "Reconcile outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  }
+}

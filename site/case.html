@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudo de caso | HR Workflow Automation Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="./"><span aria-hidden="true">HR</span> Workflow Automation Lab</a>
+    <nav aria-label="Navegação principal"><a href="./#simulacao">Simulação</a><a href="./#evidencias">Evidências</a></nav>
+  </header>
+  <main id="main" class="article">
+    <p class="kicker">ESTUDO DE CASO / GABRIEL SANTA ROSA</p>
+    <h1>Da solicitação de RH à confirmação operacional</h1>
+    <h2>Problema</h2>
+    <p>Uma admissão pode depender de cinco equipes. Quando cada uma registra seu trabalho em um sistema, o RH precisa distinguir atraso, falha de entrega e tarefa concluída. A mesma necessidade aparece em movimentações internas e solicitações de serviço.</p>
+    <h2>Processo</h2>
+    <p>Movimentações passam por aprovação humana. Admissões liberam equipes conforme as dependências são satisfeitas. O serviço de RH classifica solicitações estruturadas por regras e envia exceções para revisão.</p>
+    <h2>Integrações</h2>
+    <p>O n8n busca tarefas na API de controle, envia comandos a um serviço independente de destino e registra no controle o resultado devolvido. Cada serviço grava seu próprio histórico em SQLite.</p>
+    <h2>Controles</h2>
+    <p>Uma chave por solicitação bloqueia duplicidades. Cada tarefa também tem um identificador estável, usado pelo destino para devolver o mesmo recibo em um reenvio. Falhas temporárias têm retentativas com espera crescente. Um operador pode retirar uma tarefa da quarentena uma vez.</p>
+    <h2>Execução e evidências</h2>
+    <p>A simulação pública avança por etapas com JavaScript. O relatório local relaciona identificadores de execução do n8n, estados do processo e recibos do destino. Os registros de teste incluem aprovações e recusas com credenciais de papéis distintos.</p>
+    <p><a href="./#evidencias">Consultar evidências e indicadores da execução sintética</a></p>
+    <h2>Resultados</h2>
+    <p>Os cenários verificam o fluxo normal, entradas incompletas, duplicidade, aprovação, recusa, indisponibilidade, timeout após gravação e revisão de exceção. O relatório mede conclusões, falhas, retentativas, ações em papéis humanos e tempo dentro do SLA sintético.</p>
+    <h2>Limitações</h2>
+    <p>Os resultados se referem a dados fictícios em uma máquina de teste. Os tempos dependem do intervalo de despacho e não estimam produtividade de uma empresa. A demonstração usa categorias estruturadas e regras determinísticas. A decisão sobre movimentações permanece humana.</p>
+  </main>
+  <footer><span>Gabriel Santa Rosa · Portfólio pessoal</span></footer>
+</body>
+</html>
