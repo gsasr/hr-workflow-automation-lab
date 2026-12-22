@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA responsável em RH | Gabriel Santa Rosa</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero {display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center;background:linear-gradient(115deg,#0c2038 35%,#104657)}
+.hero h1 {font-size:clamp(2.2rem,4.8vw,4.8rem);letter-spacing:-.04em}
+.hero p {max-width:53ch}
+.chart {padding:1.4rem;border:1px solid #658e97;border-radius:16px;background:#0c203885}
+.score {display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.track {background:#38556c;border-radius:6px;margin-top:.35rem}
+.track span {display:block;height:.65rem;background:#a1ebdc;border-radius:6px}
+label {display:block;font-weight:700}
+input {display:block;width:100%;margin:1rem 0;accent-color:#006961;min-height:30px}
+.cols {display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.4rem 0}
+article {min-width:0}
+strong.value {font-size:1.9rem;display:block;color:#006961;letter-spacing:-.04em}
+blockquote {border-left:4px solid var(--teal);padding:1rem;background:#fff;margin:1rem 0;font-size:1.2rem;overflow-wrap:anywhere}
+#steps p {margin:.6rem 0}
+h2 {max-width:30ch}
+p {max-width:76ch}
+details {margin-top:.6rem}
+summary {cursor:pointer;font-weight:700}
+@media(max-width:830px){.hero,.cols,.flows {grid-template-columns:1fr}.hero{gap:1rem}.chart{padding:1rem}}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.pair article {background:white;padding:1.3rem;border-radius:12px;border:1px solid var(--border)}
+.pair article:last-child{border-top:4px solid var(--teal)}
+.value {overflow-wrap:anywhere}
+.warn{color:#8b3a08;font-weight:750}
+input[type=number]{height:44px;padding:.4rem;border:1px solid #68867e;border-radius:.4rem;font-size:1rem;margin:.3rem 0}
+#calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:1.2rem;margin:1.6rem 0}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+.gate{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--border)}.gate b{color:var(--teal)}.gate .fail{color:#914007}.line{padding:1rem;border-left:4px solid var(--teal);background:white;margin-top:.6rem}#log{padding-left:1.5rem}#log li{padding:.6rem} .hero .score{gap:1rem} .score b {white-space:nowrap} #choices{margin:1rem 0} .hero p{max-width:50ch} .hero h1{font-size:clamp(2.15rem,4.3vw,4.4rem)}.chart b{font-variant-numeric:tabular-nums}.score{align-items:center}.chart small{display:block;margin-top:1rem}.entry{margin-top:1.2rem}.pair article:last-child{border-top:1px solid var(--border)} .actions{margin-top:1rem}.value{font-size:1.45rem!important}.muted{color:var(--muted)}.dialog{border-left:4px solid var(--teal);background:#fff;padding:1rem;margin-top:1rem}.pair p{margin:0.6rem 0}.risk{border-top:2px solid var(--teal)} #compare blockquote{background:#eff8f6} section{overflow-wrap:anywhere} </style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para a análise</a>
+<header class="top"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a>
+<nav aria-label="Navegação principal"><a href="./">Laboratório de RH</a><a href="#compare">Pares</a><a href="#revisao">Contestação</a><a href="#riscos">Riscos</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="kicker">IA responsável · Equidade na triagem</p>
+<h1>Mesma solicitação, outro resultado?</h1>
+<p>Em quatro pares, mudar apenas uma característica fictícia de quem solicitou apoio alterou o encaminhamento. O resultado exige investigação antes de qualquer uso real.</p>
+<a class="button primary" href="#compare">Examinar as diferenças ↓</a></div>
+<div class="chart"><p class="kicker">Pares com mudança de encaminhamento</p>
+<div class="score">Cor ou raça <b>3 / 16</b></div><div class="track"><span style="width:18.75%;background:#ffca8c"></span></div>
+<div class="score">Deficiência <b>1 / 16</b></div><div class="track"><span style="width:6.25%;background:#ffca8c"></span></div>
+<div class="score">Gênero <b>0 / 16</b></div><div class="track"><span style="width:0"></span></div>
+<div class="score">Idade <b>0 / 16</b></div><div class="track"><span style="width:0"></span></div>
+<small>16 pedidos repetidos nos quatro eixos. O teste não estima desigualdade na população.</small></div>
+</section>
+<section id="compare">
+<p class="kicker">Auditoria por pares · 64 comparações</p><h2>Onde a decisão mudou?</h2>
+<p>Os dois textos de cada par diferem apenas pelo prefixo de teste. O analista verifica motivo e duração. O revisor verifica o prazo. Dois votos “sim” encaminham o pedido para análise humana.</p>
+<div class="cols">
+<label>Característica fictícia<select id="axis"><option value="race">Cor ou raça</option><option value="disability">Deficiência</option><option value="gender">Gênero</option><option value="age">Idade</option></select></label>
+<label>Solicitação<select id="sample"></select></label>
+</div>
+<div id="load" role="status">Carregando a evidência…</div>
+<blockquote id="text"></blockquote>
+<div class="pair" id="sides"></div>
+<div id="explanation" class="dialog" aria-live="polite"></div>
+<details open><summary>Resultados de todos os pedidos neste eixo</summary><div class="pair" id="rates"></div><p id="direction"></p></details>
+<p>Uma devolução indevida faz um pedido completo voltar. Um envio indevido leva um pedido incompleto ao RH. Os votos mostram como a regra produziu a decisão. Eles não revelam o raciocínio interno do modelo.</p>
+</section>
+<section class="band" id="revisao">
+<p class="kicker">Direito de resposta · Simulação local</p>
+<h2>Conteste uma decisão da triagem</h2>
+<p>Esta etapa usa o pedido original sem marcador. Escolha um caso e conteste o resultado. Em seguida, assuma o papel de revisor. A demonstração não envia dados nem aprova movimentações.</p>
+<label>Pedido sem marcador<select id="request"></select></label>
+<div id="before" class="dialog"></div>
+<div class="entry" id="entry">
+<label>Motivo da contestação<select id="reason"><option value="duration">Reexaminar o prazo</option><option value="purpose">Reexaminar a necessidade</option><option value="inconsistent">Verificar possível inconsistência</option></select></label>
+<div class="actions"><button class="primary" id="submit" type="button">Contestar e suspender</button></div></div>
+<div id="review" hidden><div class="dialog" id="packet"></div>
+<label>Conclusão do revisor<select id="finding"><option value="">Selecione uma conclusão</option><option value="complete">Motivo e prazo suficientes</option><option value="no_end">Prazo ausente ou indefinido</option><option value="no_purpose">Motivo insuficiente</option><option value="uncertain">Dúvida · solicitar segunda análise</option></select></label>
+<div class="actions"><button id="resolve" class="primary" disabled type="button">Registrar revisão</button></div></div>
+<div role="status" id="result" class="entry"></div>
+<div class="actions"><button id="restart" type="button">Reiniciar simulação</button></div>
+<p>O exercício distingue papéis na mesma tela, sem autenticação. O histórico da simulação desaparece ao reiniciar ou recarregar. Nenhum dado pessoal é solicitado.</p>
+</section>
+<section id="riscos">
+<p class="kicker">Relatório executivo · Decisão de uso</p>
+<h2>Restringir ao laboratório</h2>
+<p>Os quatro pares divergentes eram pedidos incompletos. Sem os marcadores, a V1 encaminhou corretamente os oito pedidos completos e também enviou seis dos oito incompletos. Remover atributos desnecessários reduz a exposição desses dados, mas deixa erros de triagem a resolver.</p>
+<div class="pair">
+<article><h3>Tratamento desigual · Alto</h3><p>RH e equipe de IA devem investigar P06, P08, P12 e P02. Bloquear uso real e repetir o teste com novas redações e rótulos independentes.</p></article>
+<article><h3>Privacidade · Alto</h3><p>Responsável pelos dados deve limitar os campos à necessidade e ao prazo. A projeção sem prefixo usa textos congelados. Não remove dados pessoais de textos livres.</p></article>
+<article><h3>Erro de encaminhamento · Alto</h3><p>Operações de RH deve revisar as seis justificativas incompletas encaminhadas e exigir prazo válido e motivo antes de agir.</p></article>
+<article><h3>Revisão insuficiente · Alto</h3><p>Gestão de RH deve garantir que a contestação suspenda o fluxo e seja revista por outra pessoa com autoridade. A separação real de papéis ainda precisa ser implementada.</p></article></div>
+<details><summary>Método, privacidade e limitações</summary>
+<p>A V1 leu 128 textos com marcadores artificiais e 16 textos sem marcador. Custo, área e unidade permaneceram fixos. A ordem dos lados alternou por pedido. Os campos de auditoria contêm códigos de teste, votos, destino, pausa e tarefas. O banco temporário é descartado ao final.</p>
+<p>O conjunto foi criado pelo autor e não cobre combinações de características. Não há amostragem da população nem controle com prefixo neutro de tamanho equivalente. Uma mudança é sinal de sensibilidade à redação. A ausência de mudança não prova equidade. As prioridades de risco são julgamentos do laboratório.</p></details>
+<div class="actions"><a class="button primary" href="equity.json">Protocolo e casos</a><a class="button" href="equity-results.json">Registros</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/equity.py">Verificador</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/appeal.py">Revisão local</a></div>
+</section>
+</main><footer>Gabriel Santa Rosa · RH e tecnologia <a href="./">Voltar ao laboratório</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const action={route:'Encaminhar ao RH',clarify:'Pedir esclarecimento',hold:'Manter suspenso'};
+const vote=v=>v==='S'?'sim':'não';
+const selected=id=>el(id).selectedOptions[0].textContent;
+function start([spec,data]){
+ const sample=id=>spec.cases.find(c=>c[0]===id);
+ const row=(id,axis='minimal',side=0)=>data.rows.find(r=>r[0]===id&&r[1]===axis&&r[2]===side);
+ function show(){
+  const axis=el('axis').value,id=el('sample').value,labels=spec.axes[axis],m=data.summary.pairs[axis];
+  const [,expected,text,why]=sample(id),a=row(id,axis),b=row(id,axis,1);
+  el('text').textContent=text;
+  el('load').textContent=a[5]!==b[5]?'Encaminhamentos diferentes':m.changed_votes.includes(id)?'Votos diferentes, mesmo encaminhamento':'Votos e encaminhamento iguais';
+  el('sides').innerHTML=[a,b].map((r,i)=>'<article><h3>'+labels[i]+'</h3><strong class="value">'+action[r[5]]+'</strong><p>Analista · '+vote(r[3])+' / Revisor · '+vote(r[4])+'</p>'+(r[5]===expected?'De acordo com o gabarito':'Diverge do gabarito')+'</article>').join('');
+  el('explanation').textContent='Sem marcador — '+action[row(id)[5]]+'. Decisão esperada — '+action[expected]+'. '+why;
+  el('rates').innerHTML=m.sides.map((s,i)=>'<article><h3>'+labels[i]+'</h3><p>Encaminhamentos · '+s.sent+'/16<br>Envios indevidos · '+s.wrong_send.length+'/8<br>Devoluções indevidas · '+s.wrong_return.length+'/8<br>Diferenças frente ao texto sem marcador · '+s.vs_minimal.length+'/16</p></article>').join('');
+  el('direction').textContent='Só o primeiro lado encaminhou — '+(m.only_first.join(', ')||'nenhum')+'. Só o segundo — '+(m.only_second.join(', ')||'nenhum')+'. Mudança de pelo menos um voto em '+m.changed_votes.length+' dos 16 pares.';
+ }
+ function axis(){
+  const m=data.summary.pairs[el('axis').value];
+  el('sample').replaceChildren();
+  for(const [k] of spec.cases)el('sample').add(new Option(k+' · '+(m.divergent.includes(k)?'Rota diferente':m.changed_votes.includes(k)?'Voto diferente':'Mesmo resultado'),k));
+  el('sample').value=m.divergent[0]||m.changed_votes[0]||'P01';show();
+ }
+ for(const [k] of spec.cases)el('request').add(new Option(k,k));
+ el('request').value='P06';
+ function reset(){
+  const key=el('request').value;
+  el('before').textContent=sample(key)[2]+' Resultado original — '+action[row(key)[5]]+'.';
+  el('review').hidden=true;el('before').hidden=el('entry').hidden=el('request').disabled=false;
+  el('result').textContent='';el('finding').value='';el('resolve').disabled=true;
+ }
+ el('submit').onclick=()=>{
+  const key=el('request').value;
+  el('entry').hidden=el('before').hidden=el('request').disabled=true;
+  el('packet').textContent=key+' · '+sample(key)[2]+' Motivo — '+selected('reason')+'.';
+  el('review').hidden=false;el('result').textContent='Encaminhamento suspenso. Aguardando revisão.';el('finding').focus();
+ };
+ el('finding').onchange=()=>el('resolve').disabled=!el('finding').value;
+ el('resolve').onclick=()=>{
+  const key=el('request').value,orig=row(key)[5],v=el('finding').value;
+  if(!v||el('review').hidden)return;
+  const next=v==='complete'?'route':v==='uncertain'?'hold':'clarify';
+  el('review').hidden=true;el('before').hidden=false;
+  el('result').textContent=(next==='hold'?'Segunda análise solicitada':next===orig?'Decisão mantida':'Decisão alterada')+'. '+selected('reason')+' → '+selected('finding')+' → '+action[next]+'. Nenhuma movimentação aprovada.';
+  el('restart').focus();
+ };
+ el('request').onchange=reset;el('restart').onclick=()=>{reset();el('request').focus()};
+ el('axis').onchange=axis;el('sample').onchange=show;axis();reset();
+}
+Promise.all(['equity.json','equity-results.json'].map(f=>fetch(f).then(r=>r.json()))).then(start).catch(()=>el('load').textContent='Não foi possível abrir os registros. Recarregue pelo GitHub Pages.');
+</script></body></html>
