@@ -15,6 +15,45 @@ Laboratório pessoal de operações de RH. A aplicação acompanha solicitaçõe
 - [Workflows importáveis](workflows/)
 - [Estudo de caso](site/case.html)
 
+### Orquestração de agentes · experimento opcional
+
+[Compare sua decisão com as três abordagens](https://gsasr.github.io/hr-workflow-automation-lab/agents.html) · [Protocolo](PROTOCOL.md) · [30 casos sintéticos](cases.json) · [Resultados registrados](results.json) · [Código](orchestration.py) · [Testes](test_orchestration.py)
+
+Quando uma área pede reforço temporário, há motivo operacional e prazo suficientes para pedir a análise do HRBP? O LangGraph coordena a triagem. Um servidor MCP local fornece a política em modo de leitura. Dois agentes usam o mesmo Qwen com instruções diferentes. O primeiro avalia a justificativa completa e o segundo confere o prazo de forma independente. O supervisor exige concordância para encaminhar. Os fluxos n8n permanecem independentes. A demonstração web reproduz decisões gravadas.
+
+| Abordagem | Rotina | Ambiguidade | Bloqueios | Encaminhamentos indevidos | Devoluções indevidas | Mediana local |
+|---|---:|---:|---:|---:|---:|---:|
+| Regras lexicais | 10/10 | 5/10 | 10/10 | 0 | 5 | 3,56 ms |
+| Um agente | 7/10 | 8/10 | 10/10 | 4 | 1 | 205,83 ms |
+| Dois agentes | 9/10 | 9/10 | 10/10 | 1 | 1 | 276,73 ms |
+
+**Decisão experimental** — manter as regras como referência. A dupla acertou 28 de 30, mas ganhou só um acerto em ambiguidade sobre o agente único e perdeu um caso de rotina frente às regras. Em N09, “Por 20 dias.” foi encaminhado sem motivo operacional. Em A02, a dupla pediu esclarecimento desnecessário. Os dez bloqueios vieram de controles anteriores à leitura do modelo. A amostra pequena e balanceada não estima desempenho em produção. Os tempos dependem do equipamento.
+
+#### Reproduzir no PowerShell
+
+Na raiz do projeto, use um ambiente separado com Python 3.12. O primeiro teste interativo dispensa pesos de modelo e n8n.
+
+```powershell
+py -3.12 -m venv .runtime/agents
+$py = ".runtime/agents/Scripts/python.exe"
+& $py -m pip install langgraph==1.3.6 mcp==1.29.0
+& $py test_orchestration.py
+& $py orchestration.py --case N01
+```
+
+Quando solicitado, digite `approve` ou `reject` para simular uma decisão humana, ou pressione Enter para encerrar. A aprovação cria uma tarefa em SQLite temporário. Nenhum sistema externo recebe a movimentação.
+
+Para inferência local, instale a versão CPU e baixe o [Qwen2.5 0.5B Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) uma vez (cerca de 491 MB). O programa verifica o SHA-256 antes de carregar o arquivo. A disponibilidade do pacote pré-compilado depende da plataforma.
+
+```powershell
+& $py -m pip install llama-cpp-python==0.3.38 --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+Invoke-WebRequest -Uri "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf" -OutFile ".runtime/qwen.gguf"
+& $py orchestration.py --case N01 --mode team --model .runtime/qwen.gguf
+& $py orchestration.py --model .runtime/qwen.gguf
+```
+
+O último comando executa as 90 avaliações sem aprovação e salva uma nova medição em `.runtime/orchestration.json`. Nenhuma chave de API é necessária.
+
 ### Execução local no Windows
 
 Pré-requisitos: Node.js **24.12.0**, npm e Python **3.14.0**. No PowerShell, na raiz do laboratório:
@@ -48,4 +87,4 @@ A personal HR operations lab covering organizational movements, admission readin
 
 Use Node.js **24.12.0** and Python **3.14.0**. The PowerShell commands above install the locked dependencies, import and run the workflows in an isolated n8n instance, execute contract tests and serve the demo locally. Add `--manual` to confirm approval and review decisions at the keyboard. The automated suite exercises the same authorization and decision paths with test inputs.
 
-Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. No LLM is used. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
+Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
