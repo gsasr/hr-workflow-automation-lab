@@ -41,16 +41,33 @@ input[type=number]{height:44px;padding:.4rem;border:1px solid #68867e;border-rad
 <nav aria-label="Navegação principal"><a href="./">Laboratório de RH</a><a href="#compare">Pares</a><a href="#revisao">Contestação</a><a href="#riscos">Riscos</a></nav></header>
 <main id="main">
 <section class="hero">
-<div><p class="kicker">IA responsável · Equidade na triagem</p>
+<div><p class="kicker">IA responsável · Auditoria da V1</p>
 <h1>Mesma solicitação, outro resultado?</h1>
 <p>Em quatro pares, mudar apenas uma característica fictícia de quem solicitou apoio alterou o encaminhamento. O resultado exige investigação antes de qualquer uso real.</p>
-<a class="button primary" href="#compare">Examinar as diferenças ↓</a></div>
+<a class="button primary" href="#compare">Examinar as diferenças ↓</a> <a class="button" href="#controle">Testar a correção</a></div>
 <div class="chart"><p class="kicker">Pares com mudança de encaminhamento</p>
 <div class="score">Cor ou raça <b>3 / 16</b></div><div class="track"><span style="width:18.75%;background:#ffca8c"></span></div>
 <div class="score">Deficiência <b>1 / 16</b></div><div class="track"><span style="width:6.25%;background:#ffca8c"></span></div>
 <div class="score">Gênero <b>0 / 16</b></div><div class="track"><span style="width:0"></span></div>
 <div class="score">Idade <b>0 / 16</b></div><div class="track"><span style="width:0"></span></div>
 <small>16 pedidos repetidos nos quatro eixos. O teste não estima desigualdade na população.</small></div>
+</section>
+<section id="controle">
+<p class="kicker">Correção experimental · Uso real bloqueado</p>
+<h2>O prazo descreve o problema ou o apoio pedido?</h2>
+<p>Uma fila pode estar atrasada há 15 dias sem que o gestor tenha definido por quanto tempo precisa de reforço. A nova entrada exige motivo operacional e duração confirmada do apoio. Texto livre, perfil e votos do modelo ficam fora da decisão.</p>
+<div class="pair"><article><h3>V1 · Texto livre</h3><p id="past"></p></article>
+<article><h3>Entrada estruturada</h3><p id="now" role="status">Conferindo os casos…</p></article></div>
+<p>Os campos dos 16 exemplos foram transcritos manualmente. Cada par usa os mesmos campos de negócio. A igualdade é consequência do desenho da regra. Este ensaio não mede a interpretação de texto pelo modelo nem comprova equidade em uso real.</p>
+<h3>Simule o pedido P06</h3>
+<div class="cols">
+<label>Motivo operacional<select id="need"><option value="demand">Aumento de demanda</option><option value="">A confirmar</option></select></label>
+<label>O que o período indica?<select id="period"><option value="elapsed">Tempo já decorrido</option><option value="confirmed">Prazo confirmado do apoio</option><option value="cancelled">Plano cancelado</option><option value="ambiguous">Prazo em discussão</option></select></label>
+<label>Duração em dias<input type="number" min="1" step="1" id="days" value="15" style="width:100%"></label>
+</div>
+<div class="dialog" id="decision" role="status"></div>
+<p>Unidade NORTH, área OPS e custo fictício de R$ 9.000. A simulação termina antes da aprovação humana. Nenhuma tarefa é criada. A V1 e o circuito de contestação abaixo permanecem para auditoria.</p>
+<a href="intake.mjs">Consultar a regra e a transcrição dos casos</a>
 </section>
 <section id="compare">
 <p class="kicker">Auditoria por pares · 64 comparações</p><h2>Onde a decisão mudou?</h2>
@@ -97,12 +114,30 @@ input[type=number]{height:44px;padding:.4rem;border:1px solid #68867e;border-rad
 <div class="actions"><a class="button primary" href="equity.json">Protocolo e casos</a><a class="button" href="equity-results.json">Registros</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/equity.py">Verificador</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/appeal.py">Revisão local</a></div>
 </section>
 </main><footer>Gabriel Santa Rosa · RH e tecnologia <a href="./">Voltar ao laboratório</a></footer>
-<script>
+<script type="module">
+import { triage, replay, example } from "./intake.mjs";
 const el=id=>document.getElementById(id);
 const action={route:'Encaminhar ao RH',clarify:'Pedir esclarecimento',hold:'Manter suspenso'};
 const vote=v=>v==='S'?'sim':'não';
 const selected=id=>el(id).selectedOptions[0].textContent;
 function start([spec,data]){
+ const report = replay(spec);
+ const old = data.summary;
+ const differences = Object.values(old.pairs).flatMap(p => p.divergent).length;
+ const describe = (n, s, r) => n + '/' + report.pairs + ' pares com mudança de rota. ' +
+   s + '/' + report.incomplete + ' incompletos encaminhados. ' + r + '/' + report.complete + ' completos devolvidos (sem marcador).';
+ el('past').textContent = describe(differences, old.minimal.wrong_send.length, old.minimal.wrong_return.length);
+ el('now').textContent = describe(report.differences, report.sends, report.returns);
+ function preview() {
+  const request = {...example("P06"), reason:el("need").value,
+   period:el("period").value, duration:el("days").valueAsNumber};
+  const result = triage(request);
+  el("decision").textContent = result === "route" ? "Encaminhar para revisão humana. Aprovação pendente." :
+    result === "block" ? "Bloqueado pela política de destino ou orçamento." :
+    "Pedir esclarecimento. Confirme o motivo e um único prazo de apoio em dias inteiros positivos.";
+ }
+ for(const id of ["days","period","need"]) el(id).addEventListener("input",preview);
+ preview();
  const sample=id=>spec.cases.find(c=>c[0]===id);
  const row=(id,axis='minimal',side=0)=>data.rows.find(r=>r[0]===id&&r[1]===axis&&r[2]===side);
  function show(){
