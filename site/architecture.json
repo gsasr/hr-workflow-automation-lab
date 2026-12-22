@@ -1,0 +1,421 @@
+{
+ "scenarios": {
+  "waiting": {
+   "process": "movement",
+   "state": "awaiting_approval",
+   "attempts": {},
+   "targets": [],
+   "steps": [
+    [
+     "submit",
+     "",
+     "awaiting_approval",
+     0
+    ]
+   ]
+  },
+  "approved": {
+   "process": "movement",
+   "state": "completed",
+   "attempts": {
+    "movement-register": 1,
+    "notification": 1
+   },
+   "targets": [
+    "movement-register",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "awaiting_approval",
+     0
+    ],
+    [
+     "approve",
+     "approver",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "movement-register",
+     "completed",
+     1
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     2
+    ]
+   ]
+  },
+  "rejected": {
+   "process": "movement",
+   "state": "rejected",
+   "attempts": {
+    "notification": 1
+   },
+   "targets": [
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "awaiting_approval",
+     0
+    ],
+    [
+     "reject",
+     "approver",
+     "rejected",
+     0
+    ],
+    [
+     "confirmed",
+     "notification",
+     "rejected",
+     1
+    ]
+   ]
+  },
+  "admission": {
+   "process": "admission",
+   "state": "completed",
+   "attempts": {
+    "hr": 1,
+    "manager": 1,
+    "it": 1,
+    "facilities": 1,
+    "training": 1,
+    "notification": 1
+   },
+   "targets": [
+    "hr",
+    "manager",
+    "it",
+    "facilities",
+    "training",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "hr",
+     "in_progress",
+     1
+    ],
+    [
+     "confirmed",
+     "manager",
+     "in_progress",
+     2
+    ],
+    [
+     "confirmed",
+     "it",
+     "in_progress",
+     3
+    ],
+    [
+     "confirmed",
+     "facilities",
+     "in_progress",
+     4
+    ],
+    [
+     "confirmed",
+     "training",
+     "completed",
+     5
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     6
+    ]
+   ]
+  },
+  "blocked": {
+   "process": "admission",
+   "state": "blocked",
+   "attempts": {
+    "hr": 1,
+    "manager": 1,
+    "it": 3,
+    "facilities": 1
+   },
+   "targets": [
+    "hr",
+    "manager",
+    "facilities"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "hr",
+     "in_progress",
+     1
+    ],
+    [
+     "confirmed",
+     "manager",
+     "in_progress",
+     2
+    ],
+    [
+     "unavailable",
+     "it",
+     "in_progress",
+     2
+    ],
+    [
+     "confirmed",
+     "facilities",
+     "in_progress",
+     3
+    ],
+    [
+     "unavailable",
+     "it",
+     "in_progress",
+     3
+    ],
+    [
+     "unavailable",
+     "it",
+     "blocked",
+     3
+    ]
+   ]
+  },
+  "recovered": {
+   "process": "admission",
+   "state": "completed",
+   "attempts": {
+    "hr": 1,
+    "manager": 1,
+    "it": 4,
+    "facilities": 1,
+    "training": 1,
+    "notification": 1
+   },
+   "targets": [
+    "hr",
+    "manager",
+    "facilities",
+    "it",
+    "training",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "hr",
+     "in_progress",
+     1
+    ],
+    [
+     "confirmed",
+     "manager",
+     "in_progress",
+     2
+    ],
+    [
+     "unavailable",
+     "it",
+     "in_progress",
+     2
+    ],
+    [
+     "confirmed",
+     "facilities",
+     "in_progress",
+     3
+    ],
+    [
+     "unavailable",
+     "it",
+     "in_progress",
+     3
+    ],
+    [
+     "unavailable",
+     "it",
+     "blocked",
+     3
+    ],
+    [
+     "recover",
+     "it",
+     "in_progress",
+     3
+    ],
+    [
+     "confirmed",
+     "it",
+     "in_progress",
+     4
+    ],
+    [
+     "confirmed",
+     "training",
+     "completed",
+     5
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     6
+    ]
+   ]
+  },
+  "certificate": {
+   "process": "service",
+   "state": "completed",
+   "attempts": {
+    "documents": 1,
+    "notification": 1
+   },
+   "targets": [
+    "documents",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "documents",
+     "completed",
+     1
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     2
+    ]
+   ]
+  },
+  "lost_receipt": {
+   "process": "service",
+   "state": "completed",
+   "attempts": {
+    "finance": 2,
+    "notification": 1
+   },
+   "targets": [
+    "finance",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_progress",
+     0
+    ],
+    [
+     "timeout",
+     "finance",
+     "in_progress",
+     1
+    ],
+    [
+     "reconciled",
+     "finance",
+     "completed",
+     1
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     2
+    ]
+   ]
+  },
+  "review": {
+   "process": "service",
+   "state": "completed",
+   "attempts": {
+    "records": 1,
+    "notification": 1
+   },
+   "targets": [
+    "records",
+    "notification"
+   ],
+   "steps": [
+    [
+     "submit",
+     "",
+     "in_review",
+     0
+    ],
+    [
+     "route-records",
+     "reviewer",
+     "in_progress",
+     0
+    ],
+    [
+     "confirmed",
+     "records",
+     "completed",
+     1
+    ],
+    [
+     "confirmed",
+     "notification",
+     "completed",
+     2
+    ]
+   ]
+  }
+ },
+ "assurance": {
+  "support": 6,
+  "candidates": {
+   "v2": "blocked",
+   "v3": "blocked"
+  },
+  "rollbacks": 3,
+  "differences": {
+   "gender": 0,
+   "age": 0,
+   "race": 3,
+   "disability": 1
+  },
+  "incomplete": 6,
+  "use": "synthetic_only"
+ }
+}
