@@ -15,6 +15,37 @@ Laboratório pessoal de operações de RH. A aplicação acompanha solicitaçõe
 - [Workflows importáveis](workflows/)
 - [Estudo de caso](site/case.html)
 
+### Observabilidade e desempenho · terceira avaliação
+
+[Comparar versões, simular alertas e calcular ROI](https://gsasr.github.io/hr-workflow-automation-lab/monitor.html) · [Protocolo e pedidos](monitoring.json) · [Monitor](monitor.py) · [Registros](site/monitor.json) · [Testes](tests/test_monitor.py)
+
+**Decisão — manter a V1 como referência experimental.** Nos 36 pedidos novos, a V2 evitou sete encaminhamentos indevidos, mas devolveu 16 dos 18 pedidos válidos. A V2 acertou 55,6% e a V1 acertou 80,6%. Na revisão dos 48 casos anteriores a V2 acertou 32 e a V1 reproduziu os 41 acertos da etapa 2. Nenhuma versão opera em produção.
+
+| 36 novos pedidos | Acertos | Envios indevidos | Devoluções indevidas | Pausas humanas | Chamadas | Tokens | P50 | P95 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| V1 | 29 | 7 | 0 | 25 | 72 | 6.378 | 620,18 ms | 724,33 ms |
+| V2 | 20 | 0 | 16 | 2 | 72 | 6.630 | 645,22 ms | 731,11 ms |
+
+**Desenho.** O revisor da V1 avalia o prazo. Na V2 ele também verifica a necessidade operacional e se o prazo ainda vale. O teste manteve o modelo, o analista e o grafo e alternou a ordem das duas versões a cada pedido. As 168 avaliações incluem 48 pedidos anteriores e 36 novos em cada versão. Houve 272 chamadas locais de avaliação, além de duas de aquecimento. Os 16 bloqueios por versão ocorreram antes da inferência. Nenhuma tarefa foi disparada. Os exemplos são sintéticos e os rótulos foram definidos pelo autor do ensaio. O protocolo e a nova instrução foram registrados antes da execução.
+
+**Interpretação.** Cada lote de 12 inclui seis pedidos completos. A V1 acertou 10, 9 e 10. A V2 acertou 7, 6 e 7. O monitor compara cada lote posterior ao primeiro da mesma versão. Não disparou alerta nos registros, porque a V2 já começou com baixo desempenho. Na comparação entre versões, ela falhou nos critérios de ganho de acertos, devoluções e preservação do resultado anterior. Não inferir tendência temporal desses lotes. As duas simulações de alerta no navegador são separadas da evidência.
+
+**Procedimento de revisão.** Se houver falha técnica, perda da pausa humana, alteração de bloqueio ou tarefa inesperada, interromper a avaliação e inspecionar os registros. Para alerta de qualidade ou risco, revisar os votos por pedido e os casos válidos devolvidos. Para latência, repetir no mesmo equipamento, com o mesmo modelo e a mesma carga. Manter a versão de referência enquanto os critérios não forem cumpridos. Os alertas são locais e calculados por lote, sem serviço permanente ou envio de notificações.
+
+**Medições.** A latência cobre o grafo até a saída ou a pausa, sem tempo humano, com o modelo carregado. O P95 usa a posição arredondada para cima, portanto corresponde ao máximo em lotes de 12. Os tempos variam com o hardware. O painel usa a diferença do retrabalho projetado entre V1 e V2, convertida pelo valor médio da hora e descontado o custo extra mensal. O ROI divide esse saldo pelo custo extra positivo. Com custo zero apenas o saldo é calculado. Os minutos e valores são hipóteses editáveis, sem medição de economia financeira.
+
+#### Verificar ou repetir
+
+Na raiz, os dois primeiros comandos usam Python 3.12 e biblioteca padrão. Os demais usam o ambiente opcional e os pesos descritos em Orquestração de agentes. A nova medição fica em arquivo separado. O site reproduz o registro publicado.
+
+```powershell
+py -3.12 monitor.py
+py -3.12 -m unittest discover -s tests
+$py = ".runtime/agents/Scripts/python.exe"
+& $py monitor.py --model .runtime/qwen.gguf
+& $py monitor.py --verify .runtime/monitor.json
+```
+
 ### Governança de IA · segunda avaliação
 
 [Explorar retrabalho e trilhas](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) · [Protocolo e 48 casos novos](governance.json) · [Evidência](site/governance-results.json) · [Avaliação](governance.py) · [Revisão](review.py)
@@ -126,4 +157,4 @@ A personal HR operations lab covering organizational movements, admission readin
 
 Use Node.js **24.12.0** and Python **3.14.0**. The PowerShell commands above install the locked dependencies, import and run the workflows in an isolated n8n instance, execute contract tests and serve the demo locally. Add `--manual` to confirm approval and review decisions at the keyboard. The automated suite exercises the same authorization and decision paths with test inputs.
 
-Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The [governance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) covers a separate set of 48 new cases, six simulated failures and adjustable rework estimates. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
+Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The [governance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) covers a separate set of 48 new cases, six simulated failures and adjustable rework estimates. The [performance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/monitor.html) compares two reviewer prompts on paired synthetic requests. It includes batch alerts and a hypothetical ROI calculator. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
