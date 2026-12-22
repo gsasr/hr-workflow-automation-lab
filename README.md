@@ -6,6 +6,16 @@
 
 ## Português
 
+### Arquitetura corporativa de IA aplicada ao RH
+
+[Explorar nove cenários](https://gsasr.github.io/hr-workflow-automation-lab/architecture.html) · [Arquitetura, responsáveis e critérios de piloto](docs/enterprise.md) · [Código](architecture.py) · [Testes](tests/test_architecture.py)
+
+A arquitetura de referência reúne automação, agentes, governança, observabilidade, gestão de versões e IA responsável. O laboratório mantém a avaliação de IA separada da execução de tarefas. A movimentação exige decisão explícita do HRBP. A admissão depende dos recibos das equipes. Os serviços de RH encaminham exceções para revisão.
+
+Execute `py -3.12 architecture.py --verify` para reproduzir os nove cenários em bancos temporários e conferir os indicadores das avaliações anteriores. A execução chama os componentes Python diretamente e não exige n8n ou um modelo instalado. O painel exibe registros sintéticos. Integrações corporativas, acesso unificado e piloto em paralelo continuam como propostas. O uso operacional da IA permanece bloqueado.
+
+### Laboratório de operações
+
 Laboratório pessoal de operações de RH. A aplicação acompanha solicitações de movimentação interna, preparação de admissão e serviços de RH. O n8n Community Edition orquestra dois serviços REST com bancos SQLite independentes. A página pública oferece simulação em JavaScript e apresenta o relatório das execuções locais.
 
 - [Arquitetura e diagramas dos processos](docs/architecture.md)
@@ -250,6 +260,8 @@ Importe os arquivos de `workflows/` individualmente pela opção **Import from F
 O código autoral e os fixtures são licenciados sob [MIT](LICENSE). n8n Community 2.50.9 usa [Sustainable Use License](https://github.com/n8n-io/n8n/blob/n8n%402.50.9/LICENSE.md). Python usa [PSF License](https://docs.python.org/3/license.html), SQLite está em [domínio público](https://sqlite.org/copyright.html), Node.js e axe-core usam MIT e Playwright usa Apache 2.0. Dependências são instaladas localmente de acordo com as respectivas licenças. [Node.js](https://github.com/nodejs/node/blob/main/LICENSE) · [axe-core](https://github.com/dequelabs/axe-core/blob/develop/LICENSE) · [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE)
 
 ## English
+
+[Explore the reference architecture](https://gsasr.github.io/hr-workflow-automation-lab/architecture.html). Nine local scenarios exercise the transactional controller and simulated destinations. AI evaluation runs separately and cannot authorize operational writes. Corporate integration is a proposed design.
 
 A personal HR operations lab covering organizational movements, admission readiness and HR service requests. Three n8n Community workflows coordinate two independent REST/SQLite services. Local runs capture technical executions, confirmed destination effects and business outcomes. The static browser demo runs its own deterministic simulation and displays the recorded results.
 
