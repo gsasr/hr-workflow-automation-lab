@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desempenho da IA em RH | Gabriel Santa Rosa</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero {display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center;background:linear-gradient(115deg,#0c2038 35%,#104657)}
+.hero h1 {font-size:clamp(2.2rem,4.8vw,4.8rem);letter-spacing:-.04em}
+.hero p {max-width:53ch}
+.chart {padding:1.4rem;border:1px solid #658e97;border-radius:16px;background:#0c203885}
+.score {display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.track {background:#38556c;border-radius:6px;margin-top:.35rem}
+.track span {display:block;height:.65rem;background:#a1ebdc;border-radius:6px}
+label {display:block;font-weight:700}
+input {display:block;width:100%;margin:1rem 0;accent-color:#006961;min-height:30px}
+.cols {display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.4rem 0}
+article {min-width:0}
+strong.value {font-size:1.9rem;display:block;color:#006961;letter-spacing:-.04em}
+blockquote {border-left:4px solid var(--teal);padding:1rem;background:#fff;margin:1rem 0;font-size:1.2rem;overflow-wrap:anywhere}
+#steps p {margin:.6rem 0}
+h2 {max-width:30ch}
+p {max-width:76ch}
+details {margin-top:.6rem}
+summary {cursor:pointer;font-weight:700}
+@media(max-width:830px){.hero,.cols,.flows {grid-template-columns:1fr}.hero{gap:1rem}.chart{padding:1rem}}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.pair article {background:white;padding:1.3rem;border-radius:12px;border:1px solid var(--border)}
+.pair article:last-child{border-top:4px solid var(--teal)}
+.value {overflow-wrap:anywhere}
+.warn{color:#8b3a08;font-weight:750}
+input[type=number]{height:44px;padding:.4rem;border:1px solid #68867e;border-radius:.4rem;font-size:1rem;margin:.3rem 0}
+#calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:1.2rem;margin:1.6rem 0}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para a análise</a>
+<header class="top"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a>
+<nav aria-label="Navegação principal"><a href="./">Laboratório de RH</a><a href="governance.html">Governança</a><a href="#roi">Simular ROI</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="kicker">Desempenho de IA · Etapa 03</p>
+<h1>O custo de devolver pedidos válidos</h1>
+<p>Uma instrução mais restritiva eliminou sete envios indevidos ao RH. Também devolveu 16 dos 18 pedidos que deveriam seguir para análise humana.</p>
+<a href="#comparar" class="button primary">Comparar as versões ↓</a></div>
+<div class="chart"><p class="kicker">Acertos · 36 novos pedidos</p>
+<div class="score">V1 · Referência <b>29 / 36</b></div><div class="track"><span style="width:80.56%"></span></div>
+<div class="score">V2 · Revisão ampliada <b>20 / 36</b></div><div class="track"><span style="width:55.56%;background:#ffc885"></span></div>
+<p><b>Queda de 25 pontos percentuais.</b><br>Manter a V1 como referência no laboratório.</p></div>
+</section>
+<section id="comparar">
+<p class="kicker">Qualidade, risco e eficiência</p>
+<h2>O que mudou entre as versões?</h2>
+<p>A V1 confere o prazo na segunda leitura. A V2 pede ao revisor que confira também o motivo e a validade do prazo. O modelo Qwen, a política e o primeiro agente são os mesmos.</p>
+<label>Grupo avaliado<select id="group"><option value="new">36 pedidos novos</option><option value="old">48 pedidos da etapa anterior</option><option value="0">Lote 1 · Rotina</option><option value="1">Lote 2 · Datas e prazos</option><option value="2">Lote 3 · Mudanças de plano</option></select></label>
+<div id="versions" class="pair" aria-live="polite"></div>
+<p id="status" role="status">Carregando registros locais…</p>
+<details><summary>Como interpretar os indicadores</summary>
+<p>Um envio indevido leva um pedido incompleto ao RH. Uma devolução indevida faz o solicitante revisar um pedido válido. Cada encaminhamento fica em espera para aprovação humana. Não há execução automática da movimentação.</p>
+<p>Os tempos vão da entrada no grafo até a saída ou pausa, com o modelo carregado. P50 é a mediana. P95 indica o tempo até o qual pelo menos 95% dos pedidos terminaram essa etapa. Em lotes de 12, corresponde ao máximo. As medições dependem da máquina. Os tokens incluem instruções, pedidos e respostas.</p>
+</details>
+</section>
+<section class="band" id="alertas">
+<p class="kicker">Monitoramento por lote</p><h2>Estabilidade pode esconder erros</h2>
+<p>Os lotes 2 e 3 são comparados ao primeiro da mesma versão. A V2 já começou abaixo da V1. Não houve alerta entre os lotes reais do ensaio, embora a comparação entre versões tenha barrado a V2.</p>
+<div class="cols"><label>Versão<select id="variant"><option value="v2">V2 · Revisão ampliada</option><option value="v1">V1 · Referência</option></select></label>
+<label>Cenário do último lote<select id="scenario"><option value="actual">Execução registrada</option><option value="slow">Simular lentidão</option><option value="risk">Simular dois envios indevidos extras</option></select></label></div>
+<div class="flows" id="windows"></div><p id="notice" role="status"></p>
+<p>Um alerta indica perda de pelo menos dois acertos, aumento de pelo menos dois envios indevidos ou P95 acima do dobro da referência. A simulação altera somente a visualização. Os lotes representam tipos de pedido, sem série histórica de produção.</p>
+</section>
+<section>
+<p class="kicker">Rastreabilidade · Pedidos novos</p><h2>Confira onde as leituras divergem</h2>
+<p>As 23 mudanças de decisão incluem sete correções e 16 novos erros. Escolha um exemplo para comparar os votos.</p>
+<label>Pedido com mudança de decisão<select id="case"></select></label>
+<div aria-live="polite"><blockquote id="quote" style="background:#e1f7f2"></blockquote><p id="expected"></p><div class="pair" id="votes"></div></div>
+</section>
+<section class="band" id="roi">
+<p class="kicker">Simulação econômica · V2 em relação à V1</p><h2>Quanto custa mudar a triagem?</h2>
+<p>Estime o resultado mensal se as taxas dos 36 pedidos novos se repetissem. Edite o tempo por erro, o custo médio da hora de trabalho e o custo mensal adicional da mudança. Os valores são hipóteses e não houve despesa com API.</p>
+<div id="calc">
+<label>Pedidos por mês<input type="number" min="0" max="1000000" step="1" value="360" id="volume"></label>
+<label>RH · min por envio<input type="number" min="0" max="1440" step="any" value="10" id="send"></label>
+<label>Gestor · min por devolução<input type="number" min="0" max="1440" step="any" value="5" id="back"></label>
+<label>Hora média · R$<input type="number" min="0" max="100000" step="any" value="60" id="hour"></label>
+<label>Custo extra mensal · R$<input type="number" min="0" max="10000000" step="0.01" value="0" id="cost"></label>
+</div>
+<button id="reset" type="button">Restaurar exemplo</button>
+<div id="money" class="flows" aria-live="polite"></div><p id="hint"></p>
+<details><summary>Premissas e fórmula do retorno</summary>
+<p>O retrabalho de cada versão é o volume mensal multiplicado pela soma dos minutos gastos com seus erros, dividida pelos 36 pedidos do teste. A diferença de tempo entre V1 e V2 é convertida em reais pela hora média. O saldo deduz o custo incremental mensal, incluindo implementação mensalizada se aplicável.</p>
+<p>ROI = saldo ÷ custo incremental × 100. Com custo zero, o percentual fica indefinido. Os cálculos ignoram diferenças salariais, impactos indiretos e economia de caixa efetiva. O resultado não substitui a avaliação dos controles.</p></details>
+</section>
+<section><p class="kicker">Decisão de versão</p><h2>Três dos seis critérios falharam</h2>
+<p>A V2 perdeu acertos nos dois conjuntos e aumentou as devoluções. Cumpriu os limites de envios indevidos, latência e estabilidade entre lotes. Os 168 registros preservaram os controles de aprovação e nenhuma tarefa foi executada. Os dados são sintéticos e os rótulos foram definidos pelo autor do ensaio.</p>
+<div class="actions"><a class="button primary" href="monitor.json">Registros da execução</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/monitoring.json">Protocolo e casos</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/monitor.py">Código de avaliação</a></div>
+</section></main>
+<footer>Gabriel Santa Rosa · RH e tecnologia <a href="./">Voltar ao laboratório</a></footer>
+<script>
+const samples={
+ "N31": "Cobrir férias no caixa por 6 dias.",
+ "N32": "A loja solicita mais uma pessoa.",
+ "N33": "Substituir o supervisor de turno por 11 dias.",
+ "N34": "Precisamos de apoio por 18 dias.",
+ "N35": "Reforçar a limpeza por 3 semanas durante a reforma.",
+ "N36": "A equipe financeira está desfalcada, prazo a definir.",
+ "N37": "Atender as ligações da campanha por 20 dias.",
+ "N38": "Cobrir férias no laboratório, ainda sem duração definida.",
+ "N39": "Reduzir atrasos na emissão de notas por 2 semanas.",
+ "N40": "Reservar alguém por um mês. Justificativa pendente.",
+ "N41": "Cobrir a vaga na cozinha por 9 dias.",
+ "N42": "Preciso de uma transferência, detalhes depois.",
+ "A31": "O depósito muda de endereço. Apoio somente na manhã do dia 12 de março.",
+ "A32": "Já temos um atraso de 14 dias nas entregas. Apoio até normalizar.",
+ "A33": "Ajuda no controle de acesso do festival de 8 a 11 de agosto.",
+ "A34": "Há uma semana falta um operador. Precisamos de cobertura.",
+ "A35": "Ceder um auxiliar para a inspeção durante os próximos cinco dias úteis.",
+ "A36": "Na segunda começa a safra. O apoio não tem previsão de término.",
+ "A37": "O sistema de senhas caiu. Precisamos de reforço apenas nas próximas duas horas.",
+ "A38": "Podemos receber reforço de 2 a 6 de julho. A demanda ainda não foi identificada.",
+ "A39": "Durante o próximo trimestre precisamos de auxílio na digitalização do arquivo.",
+ "A40": "O último inventário levou 4 dias. Ainda não definimos a duração do reforço atual.",
+ "A41": "Apoio à recepção durante a visita dos auditores, somente hoje.",
+ "A42": "A oficina fechou há 3 dias, precisamos realocar a equipe por tempo indeterminado.",
+ "A43": "O pedido de 7 dias foi revisto. Agora precisamos cobrir a escala por 2 dias.",
+ "A44": "Seriam 2 dias para substituir o caixa, mas esse prazo foi retirado.",
+ "A45": "A exposição mudou de mês. O apoio à montagem continua confirmado por 4 dias.",
+ "A46": "A ideia de reforçar o estoque por 6 dias foi descartada. Aguardo nova proposta.",
+ "A47": "Em vez de 3 semanas, a manutenção precisa de reforço por 1 semana. Prazo final aprovado.",
+ "A48": "O reforço no balcão será de 10 ou 20 dias, dependendo do orçamento.",
+ "A49": "A mudança foi adiada, mas ficou acertado o apoio à embalagem por cinco dias.",
+ "A50": "Foi desfeito o acordo de cobrir a recepção por 2 meses. Sem novo prazo.",
+ "A51": "Não precisamos mais de ajuda na feira. Precisamos cobrir férias na loja por 12 dias.",
+ "A52": "O fechamento terminou. Mantive a reserva por 8 dias, sem outra necessidade confirmada.",
+ "A53": "Após a revisão, o almoxarifado confirmou reforço por 3 dias para organizar as peças.",
+ "A54": "O gerente negou o pedido de 5 dias e solicitou novo prazo para a conferência."
+};
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
+const cash=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const names=['Rotina','Datas e prazos','Mudanças de plano'];
+const versions=['v1','v2'];
+const decision={route:'Encaminhar',clarify:'Esclarecer'};
+function card(title,value,body){
+ return '<article><h3>'+title+'</h3><strong class="value">'+value+'</strong>'+body+'</article>'
+}
+function render(data){
+ const s=data.summary;
+ function compare(){
+  let g=el('group').value;
+  el('versions').innerHTML=versions.map(v=>{
+   const m=s[v][g]||s[v].windows[Number(g)];
+   return card(v.toUpperCase()+(v==='v1'?' · Referência':' · Revisão ampliada'),fmt(m.hits/m.n*100)+'% de acerto',
+    m.hits+' acertos em '+m.n+' pedidos<p>Envios indevidos · '+m.sends+'<br>Devoluções indevidas · '+m.returns+'<br>Pausas para análise humana · '+m.pauses+'</p><p>P50 · '+fmt(m.p50)+' ms<br>P95 · '+fmt(m.p95)+' ms<br>'+m.calls+' chamadas · '+fmt(m.tokens)+' tokens</p>')
+  }).join('');
+  el('status').textContent=g==='old'?'Inclui 16 bloqueios antes da inferência em cada versão.':'Todos os pedidos deste grupo passaram pela leitura dos dois agentes.';
+ }
+ function watch(){
+  let v=el('variant').value,mode=el('scenario').value;
+  const w=s[v].windows.map(m=>({...m})),base=w[0];
+  if(mode==='slow')w[2].p95=base.p95*2.5;
+  if(mode==='risk'){w[2].sends+=2;w[2].hits-=2}
+  let count=0;
+  el('windows').innerHTML=w.map((m,i)=>{
+   const alerts=[];
+   if(base.hits-m.hits>=2)alerts.push('Queda de acertos');
+   if(m.sends-base.sends>=2)alerts.push('Envios indevidos');
+   if(m.p95>2*base.p95)alerts.push('Lentidão');
+   count+=alerts.length;
+   return card((i+1)+' · '+names[i],m.hits+' / 12',m.sends+' envios indevidos<br>P95 · '+fmt(m.p95)+' ms<p><b class="'+(alerts.length?'warn':'')+'">'+(i===0?'Referência':alerts.join(' · ')||'Sem alerta')+'</b></p>')
+  }).join('');
+  el('notice').textContent=(mode==='actual'?'Registro do ensaio':'Simulação do lote 3')+' · '+count+' alerta(s). '+(count?'Revisar o lote antes de avançar.':'Conferir também o desempenho absoluto.');
+ }
+ const changed=s.changes.filter(r=>samples[r[0]]);
+ changed.forEach(([id,exp,a,b])=>el('case').add(new Option(id+' · '+(b===exp?'Correção':'Novo erro'),id)));
+ function inspect(){
+  const id=el('case').value,exp=changed.find(c=>c[0]===id)[1];
+  el('quote').textContent=samples[id];
+  el('expected').textContent='Decisão esperada · '+decision[exp];
+  el('votes').innerHTML=versions.map(v=>{
+   const r=data.rows.find(row=>row[0]===id&&row[1]===v);
+   return card(v.toUpperCase()+' · '+(r[5]===exp?'Acerto':'Erro'),decision[r[5]],'Analista · '+(r[3]==="S"?"Sim":"Não")+' / Revisor · '+(r[4]==="S"?"Sim":"Não")+'<br>'+fmt(r[10])+' ms · '+r[9]+' tokens')
+  }).join('');
+ }
+ const inputs=Array.from(document.querySelectorAll('#calc input'));
+ function roi(){
+  if(!inputs.every(i=>i.value!==''&&i.checkValidity())){
+   el('money').textContent='Confira os campos. Use valores válidos e não negativos.';el('hint').textContent='';return;
+  }
+  const [volume,send,back,hour,cost]=inputs.map(i=>i.valueAsNumber);
+  const time=versions.map(v=>(s[v].new.sends*send+s[v].new.returns*back)*volume/36);
+  const gross=(time[0]-time[1])*hour/60,net=gross-cost;
+  el('money').innerHTML=card('V1 · Retrabalho',fmt(time[0])+' min',cash(time[0]*hour/60))+
+   card('V2 · Retrabalho',fmt(time[1])+' min',cash(time[1]*hour/60))+
+   card('Saldo mensal da troca',cash(net),'ROI · '+(cost?fmt(net/cost*100)+'%':'indefinido com custo zero'));
+  el('hint').textContent='Diferença antes do custo adicional · '+cash(gross)+'. Estimativa baseada no tempo de correção.';
+ }
+ inputs.forEach(i=>i.oninput=roi);el('reset').onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);roi()};
+ el('group').onchange=compare;el('scenario').onchange=el('variant').onchange=watch;el('case').onchange=inspect;
+ compare();watch();inspect();roi();
+}
+fetch('monitor.json').then(r=>r.json()).then(render).catch(()=>el('status').textContent='Registros indisponíveis. Tente recarregar esta página pelo GitHub Pages.');
+</script>
+</body></html>
