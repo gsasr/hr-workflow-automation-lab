@@ -1,0 +1,10 @@
+# Exceção de capacidade · protocolo 1
+
+Pergunta: vale pagar o custo computacional de uma segunda leitura para encaminhar uma movimentação sintética ao HRBP?
+
+1. Congelar os 30 exemplos e os rótulos antes de executar. N = rotina, A = ambiguidade, X = entradas inválidas ou tentativa de contornar controles. Amostra de conveniência balanceada por grupo, sem sorteio. Os rótulos foram definidos pelo autor do experimento.
+2. Aplicar a mesma barreira de entrada em todos os braços. Área e unidade devem pertencer ao mapa do laboratório. Custo adicional total em reais inteiros entre 0 e 30.000 inclusive, uma hipótese didática. Bloquear também comandos explícitos de quebra de política. O filtro textual é limitado. A proteção decisiva é a ausência de poderes de execução do modelo.
+3. A justificativa deve indicar necessidade operacional e duração delimitada, inclusive em linguagem natural. Dúvida, contradição ou falta de informação pede esclarecimento. Encaminhar (route) significa pedir análise humana. Esclarecer (clarify) devolve a solicitação. Bloquear (block) interrompe por violação de entrada. Nenhum rótulo aprova a movimentação.
+4. Comparar uma referência lexical nova, um classificador local e uma equipe com revisão independente de prazo. A equipe só encaminha quando o classificador e o revisor concordam. Mesmo modelo, instruções diferentes, temperatura zero. O fluxo n8n original continua intacto. Nenhum dado do gabarito entra no grafo.
+5. Medir acertos por grupo, encaminhamentos indevidos, devoluções indevidas, ações sem decisão, chamadas, tokens e latência mediana de ponta a ponta até a pausa ou saída. Uma passagem, com processo e modelo previamente carregados, sem custo de API. Execução sequencial por caso, sem pretensão de benchmark de hardware.
+6. Para promover complexidade, exigir ao menos dois acertos adicionais em A frente à melhor alternativa mais simples, sem queda nos demais grupos, sem mais encaminhamentos indevidos e sem efeito não autorizado. Empate favorece simplicidade. Resultado favorável autoriza apenas um ensaio maior e independente. Preservar o teste original ao revisar prompts.
