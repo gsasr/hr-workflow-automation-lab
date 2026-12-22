@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --ink: #172526;
-  --muted: #475d5e;
-  --paper: #f6f5ee;
+  --ink: #10233d;
+  --muted: #475e70;
+  --paper: #f5f8fa;
   --white: #fff;
-  --teal: #005e54;
-  --lime: #d5f487;
-  --border: #c6d1ca;
+  --teal: #006961;
+  --lime: #a1ebdc;
+  --border: #d5e1e5;
   font: 16px/1.55 system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -33,7 +33,7 @@ nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 nav a { font-weight: 650; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 section { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 7vw, 7rem); }
-.hero { background: #112e2c; color: var(--white); }
+.hero { background: #0c2038; color: var(--white); }
 .hero .primary { background: var(--lime); color: #152918; border-color: var(--lime); }
 .hero > p:not(.kicker) { max-width: 46ch; color: #e1eee5; }
 .kicker { margin: 0 0 .6rem; font: 700 .73rem/1.5 ui-monospace, monospace; letter-spacing: .09em; color: var(--teal); }
@@ -43,7 +43,7 @@ h1 { font-size: clamp(2.55rem, 7.5vw, 6.25rem); letter-spacing: -.065em; }
 h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.035em; }
 h3 { font-size: 1.05rem; }
 p { margin: .8rem 0 1rem; }
-.band { background: #e8eee7; }
+.band { background: #e8f1f3; }
 .flows, .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
 .flows article, .controls, .console, .metrics div, details { border: 1px solid var(--border); background: var(--white); border-radius: .6rem; padding: 1.1rem; }
 .flows p { color: var(--muted); margin-bottom: 0; }
@@ -71,3 +71,15 @@ footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .8
   .flows, .workspace { grid-template-columns: 1fr; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Gabriel Santa Rosa | Personal portfolio */
+body { font-family:"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+button, input, select, textarea { font-family:inherit; }
+body > header[class] { background:#0c2038; color:#f5f8fa; border-bottom:2px solid #319187; }
+body > header a:not(.button) { color:#f5f8fa; text-underline-offset:.2em; }
+body > header a:not(.button):hover { color:#a1ebdc; }
+body > header :focus-visible { outline:3px solid #a1ebdc; outline-offset:3px; }
+body > header .gs-home { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-size:.95rem; font-weight:650; letter-spacing:0; line-height:1.25; }
+body > header .gs-seal { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; padding:0; background:#0c2038; color:#a1ebdc; border:1px solid #319187; border-radius:8px; font-size:14px; font-weight:750; letter-spacing:.03em; }
+h1,h2 { text-wrap:balance; }
+@media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
