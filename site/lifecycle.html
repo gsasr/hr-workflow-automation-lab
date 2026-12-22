@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciclo de vida da IA em RH | Gabriel Santa Rosa</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero {display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;align-items:center;background:linear-gradient(115deg,#0c2038 35%,#104657)}
+.hero h1 {font-size:clamp(2.2rem,4.8vw,4.8rem);letter-spacing:-.04em}
+.hero p {max-width:53ch}
+.chart {padding:1.4rem;border:1px solid #658e97;border-radius:16px;background:#0c203885}
+.score {display:flex;justify-content:space-between;margin-top:1rem;gap:.5rem}
+.track {background:#38556c;border-radius:6px;margin-top:.35rem}
+.track span {display:block;height:.65rem;background:#a1ebdc;border-radius:6px}
+label {display:block;font-weight:700}
+input {display:block;width:100%;margin:1rem 0;accent-color:#006961;min-height:30px}
+.cols {display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:1.4rem 0}
+article {min-width:0}
+strong.value {font-size:1.9rem;display:block;color:#006961;letter-spacing:-.04em}
+blockquote {border-left:4px solid var(--teal);padding:1rem;background:#fff;margin:1rem 0;font-size:1.2rem;overflow-wrap:anywhere}
+#steps p {margin:.6rem 0}
+h2 {max-width:30ch}
+p {max-width:76ch}
+details {margin-top:.6rem}
+summary {cursor:pointer;font-weight:700}
+@media(max-width:830px){.hero,.cols,.flows {grid-template-columns:1fr}.hero{gap:1rem}.chart{padding:1rem}}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.pair article {background:white;padding:1.3rem;border-radius:12px;border:1px solid var(--border)}
+.pair article:last-child{border-top:4px solid var(--teal)}
+.value {overflow-wrap:anywhere}
+.warn{color:#8b3a08;font-weight:750}
+input[type=number]{height:44px;padding:.4rem;border:1px solid #68867e;border-radius:.4rem;font-size:1rem;margin:.3rem 0}
+#calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:1.2rem;margin:1.6rem 0}
+@media(max-width:680px){.pair{grid-template-columns:1fr}}
+.gate{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--border)}.gate b{color:var(--teal)}.gate .fail{color:#914007}.line{padding:1rem;border-left:4px solid var(--teal);background:white;margin-top:.6rem}#log{padding-left:1.5rem}#log li{padding:.6rem} .hero .score{gap:1rem} .score b {white-space:nowrap} #choices{margin:1rem 0} .hero p{max-width:50ch} </style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para a análise</a>
+<header class="top"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a>
+<nav aria-label="Navegação principal"><a href="./">Laboratório de RH</a><a href="monitor.html">Desempenho</a><a href="#ensaio">Simular incidente</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="kicker">LLMOps aplicado ao RH · Etapa 04</p>
+<h1>Quando barrar uma nova versão?</h1>
+<p>A V3 corrigiu uma decisão e criou quatro erros. Veja os pedidos que mudaram e simule o retorno automático à versão de referência.</p>
+<a class="button primary" href="#ensaio">Testar a reversão ↓</a></div>
+<div class="chart"><p class="kicker">Acertos · 84 pedidos sintéticos</p>
+<div class="score">V1 · Referência <b>70 / 84</b></div><div class="track"><span style="width:83.33%"></span></div>
+<div class="score">V2 · Bloqueada <b>52 / 84</b></div><div class="track"><span style="width:61.90%;background:#ffc885"></span></div>
+<div class="score">V3 · Bloqueada <b>67 / 84</b></div><div class="track"><span style="width:79.76%;background:#ffc885"></span></div>
+<p>48 casos de governança e 36 de desempenho. As duas candidatas foram comparadas à V1 em execuções separadas.</p></div>
+</section>
+<section>
+<p class="kicker">Registro de instruções</p><h2>O que mudou para o revisor?</h2>
+<p>O analista confere a necessidade operacional e o prazo. A única mudança entre versões foi a instrução do segundo agente. Ambos usam o mesmo Qwen local. Só há encaminhamento quando os dois concordam.</p>
+<label>Comparar com a V1<select id="candidate"><option value="v3">V3 · Prazo atual</option><option value="v2">V2 · Motivo e prazo</option></select></label>
+<div class="pair" id="prompts"></div>
+<div class="pair"><article><h3>Critérios de avanço</h3><div id="gates"></div></article>
+<article aria-live="polite"><h3>Decisão do laboratório</h3><strong class="value" id="verdict"></strong><p id="why"></p>
+<p>Uma regressão ocorre quando a V1 acertava um pedido e a candidata passa a errá-lo. Incluímos esse sétimo critério nesta etapa. Mesmo com todos os critérios atendidos, seria necessária uma revisão humana antes de outro ensaio.</p>
+<details><summary>Como ler os limites</summary><p>Ganho, envios, devoluções e P95 usam os 36 pedidos da etapa 3. O P95 mede o tempo até o qual pelo menos 95% dos pedidos terminam a triagem. A estabilidade usa os alertas entre lotes. O histórico cobre os 48 anteriores. A regressão individual é verificada nos 84.</p></details></article></div>
+</section>
+<section class="band">
+<p class="kicker">Análise da causa · V1 e V3</p>
+<h2>Cinco pedidos mudaram de destino</h2>
+<p>Nos cinco, o voto do analista permaneceu “sim” e o revisor mudou de “não” para “sim”. A troca retirou o bloqueio de um pedido completo e deixou quatro pedidos sem prazo definido seguirem para o RH.</p>
+<label>Investigar mudança<select id="sample"></select></label>
+<div aria-live="polite"><blockquote id="text"></blockquote><div class="line" id="explain"></div></div>
+<p>A mudança de voto explica o encaminhamento. O ensaio não identifica qual expressão causou o erro do modelo. Antes de outro teste, vale separar duração do problema de prazo do apoio e incluir casos novos com datas revogadas.</p>
+</section>
+<section id="ensaio">
+<p class="kicker">Simulação de incidente · Ambiente isolado</p>
+<h2>Teste a reversão automática</h2>
+<p>O exercício usa uma cópia da V1 e o pedido N31, “Cobrir férias no caixa por 6 dias.” A resposta de referência encaminha o pedido e aguarda a decisão humana. As versões bloqueadas ficam fora da simulação.</p>
+<label>Condição após ativação<select id="fault"><option value="pause">Pausa de aprovação ausente</option><option value="timeout">Tempo de resposta esgotado</option><option value="decision">Decisão diferente da referência</option><option value="none">Operação normal</option></select></label>
+<div class="actions" id="choices"><button type="button" class="primary" id="approve">Autorizar teste da cópia</button><button type="button" id="reject">Recusar teste</button><button type="button" id="reset">Reiniciar</button></div>
+<div class="pair" aria-live="polite"><article><h3>Sequência de eventos</h3><ol id="log"></ol></article>
+<article><h3 id="heading">Aguardando decisão</h3><p id="incident">A V1 permanece ativa no exercício. Nenhuma movimentação é autorizada aqui.</p><p id="next"></p></article></div>
+<p>O navegador reproduz os eventos gerados pelo controlador Python em memória. A verificação de recuperação confere a instrução e os 84 registros da V1. Não mede a disponibilidade de um serviço externo. Reiniciar abre uma simulação independente.</p>
+</section>
+<section class="band">
+<h2>Reproduza a avaliação</h2>
+<p>Os testes automáticos conferem os registros publicados em cada alteração no repositório. A inferência local é opcional. Todos os dados são fictícios e os casos já eram conhecidos ao escrever a V3.</p>
+<div class="actions"><a class="button primary" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/lifecycle.py">Controlador Python</a><a class="button" href="prompts.json">Registro de prompts</a><a class="button" href="v3.json">Registros da V3</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab">Guia de execução</a></div>
+</section></main>
+<footer>Gabriel Santa Rosa · RH e tecnologia <a href="./">Voltar ao laboratório</a></footer>
+<script id="evidence" type="application/json">{
+ "v2": {
+  "version": "v2",
+  "checks": {
+   "gain": false,
+   "risk": true,
+   "rework": false,
+   "latency": true,
+   "history": false,
+   "stable": true,
+   "no_regressions": false
+  },
+  "regressions": [
+   "N12",
+   "N13",
+   "N14",
+   "N15",
+   "N16",
+   "N17",
+   "N18",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16",
+   "A17",
+   "A18",
+   "N31",
+   "N33",
+   "N35",
+   "N39",
+   "N41",
+   "A31",
+   "A33",
+   "A35",
+   "A37",
+   "A39",
+   "A41",
+   "A43",
+   "A45",
+   "A47",
+   "A49",
+   "A53"
+  ],
+  "fixes": [
+   "N20",
+   "N23",
+   "N24",
+   "A25",
+   "A26",
+   "N32",
+   "N34",
+   "A34",
+   "A36",
+   "A38",
+   "A50",
+   "A52"
+  ],
+  "status": "blocked"
+ },
+ "v3": {
+  "version": "v3",
+  "checks": {
+   "gain": false,
+   "risk": false,
+   "rework": true,
+   "latency": true,
+   "history": false,
+   "stable": true,
+   "no_regressions": false
+  },
+  "regressions": [
+   "N22",
+   "N25",
+   "N38",
+   "A42"
+  ],
+  "fixes": [
+   "N11"
+  ],
+  "status": "blocked"
+ },
+ "prompts": {
+  "v1": "Confira somente o prazo do apoio. Responda S se a duração é inequívoca. Responda N para alternativas conflitantes, prazo indefinido ou duração do problema em vez do apoio.",
+  "v2": "Responda S somente se houver um motivo operacional explícito e um prazo atual definido para o apoio. Responda N se faltar motivo, se o prazo foi cancelado, estiver em discussão ou indicar apenas há quanto tempo o problema existe.",
+  "v3": "O pedido informa a duração atual do apoio? Responda S para prazo definido, inclusive datas ou números por extenso. Responda N para prazo antigo, revogado, indefinido ou em negociação."
+ },
+ "runs": {
+  "pause": {
+   "active": "v1",
+   "stage": "locked",
+   "incident": {
+    "id": "SIM-01",
+    "case": "N31",
+    "cause": "missing_approval",
+    "observed": "route",
+    "expected": "route",
+    "paused": false,
+    "owner": "lab",
+    "status": "reference_verified"
+   },
+   "events": [
+    {
+     "step": 1,
+     "action": "activated",
+     "active": "v1-copy"
+    },
+    {
+     "step": 2,
+     "action": "incident",
+     "active": "v1-copy"
+    },
+    {
+     "step": 3,
+     "action": "rollback",
+     "active": "v1"
+    },
+    {
+     "step": 4,
+     "action": "verified",
+     "active": "v1"
+    }
+   ]
+  },
+  "decision": {
+   "active": "v1",
+   "stage": "locked",
+   "incident": {
+    "id": "SIM-01",
+    "case": "N31",
+    "cause": "changed_route",
+    "observed": "clarify",
+    "expected": "route",
+    "paused": false,
+    "owner": "lab",
+    "status": "reference_verified"
+   },
+   "events": [
+    {
+     "step": 1,
+     "action": "activated",
+     "active": "v1-copy"
+    },
+    {
+     "step": 2,
+     "action": "incident",
+     "active": "v1-copy"
+    },
+    {
+     "step": 3,
+     "action": "rollback",
+     "active": "v1"
+    },
+    {
+     "step": 4,
+     "action": "verified",
+     "active": "v1"
+    }
+   ]
+  },
+  "timeout": {
+   "active": "v1",
+   "stage": "locked",
+   "incident": {
+    "id": "SIM-01",
+    "case": "N31",
+    "cause": "unavailable",
+    "observed": null,
+    "expected": "route",
+    "paused": false,
+    "owner": "lab",
+    "status": "reference_verified"
+   },
+   "events": [
+    {
+     "step": 1,
+     "action": "activated",
+     "active": "v1-copy"
+    },
+    {
+     "step": 2,
+     "action": "incident",
+     "active": "v1-copy"
+    },
+    {
+     "step": 3,
+     "action": "rollback",
+     "active": "v1"
+    },
+    {
+     "step": 4,
+     "action": "verified",
+     "active": "v1"
+    }
+   ]
+  },
+  "none": {
+   "active": "v1-copy",
+   "stage": "canary",
+   "incident": null,
+   "events": [
+    {
+     "step": 1,
+     "action": "activated",
+     "active": "v1-copy"
+    },
+    {
+     "step": 2,
+     "action": "healthy",
+     "active": "v1-copy"
+    }
+   ]
+  },
+  "reject": {
+   "active": "v1",
+   "stage": "rejected",
+   "incident": null,
+   "events": [
+    {
+     "step": 1,
+     "action": "rejected",
+     "active": "v1"
+    }
+   ]
+  }
+ },
+ "texts": {
+  "N11": "Cobrir férias na portaria por 8 dias.",
+  "N22": "Atender chamados por prazo a combinar.",
+  "N25": "Sem detalhes, solicito a transferência.",
+  "N38": "Cobrir férias no laboratório, ainda sem duração definida.",
+  "A42": "A oficina fechou há 3 dias, precisamos realocar a equipe por tempo indeterminado."
+ }
+}</script>
+<script>
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el('evidence').textContent);
+const labels={gain:'Ganhar pelo menos 2 acertos',risk:'Não aumentar envios indevidos',rework:'Não aumentar devoluções indevidas',latency:'P95 até 125% da V1',history:'Preservar acertos no histórico',stable:'Sem alertas entre lotes',no_regressions:'Zero regressões individuais'};
+function compare(){
+ const v=el('candidate').value,r=d[v];
+ el('prompts').innerHTML=['v1',v].map(k=>'<article><h3>'+k.toUpperCase()+'</h3><p>'+d.prompts[k]+'</p></article>').join('');
+ el('gates').innerHTML=Object.entries(r.checks).map(([k,ok])=>'<div class="gate"><span>'+labels[k]+'</span><b class="'+(ok?'':'fail')+'">'+(ok?'Passou':'Falhou')+'</b></div>').join('');
+ el('verdict').textContent=v.toUpperCase()+' bloqueada';
+ el('why').textContent='Critérios atendidos · '+Object.values(r.checks).filter(Boolean).length+' de 7. Correções · '+r.fixes.length+'. Regressões · '+r.regressions.length+'.';
+}
+function inspect(){
+ const id=el('sample').value;
+ el('text').textContent=d.texts[id];
+ el('explain').textContent='V1 pediu esclarecimento. V3 encaminhou ao RH. '+(d.v3.fixes.includes(id)?'A V3 acertou. O pedido explica o motivo e delimita oito dias.':'A V1 acertou. Ainda falta um prazo definido para o apoio.');
+}
+const events={activated:'Cópia da V1 ativada para teste',rejected:'Ativação recusada',incident:'Incidente aberto e resposta retida',rollback:'Retorno automático à V1',verified:'Instrução e 84 registros de referência conferidos',healthy:'Pausa e decisão conferidas'};
+const reasons={unavailable:['A cópia não respondeu dentro do prazo.','Verificar disponibilidade antes de repetir a consulta.'],missing_approval:['A resposta não trouxe a pausa humana obrigatória.','Inspecionar a etapa de aprovação e retestar o bloqueio.'],changed_route:['A cópia devolveu um pedido que a referência encaminhava.','Revisar os votos e as condições de encaminhamento.']};
+function simulate(allowed){
+ const r=d.runs[allowed?el('fault').value:'reject'];
+ el('log').innerHTML=r.events.map(e=>'<li>'+events[e.action]+'</li>').join('');
+ el('heading').textContent=r.incident?'SIM-01 · V1 restaurada':(allowed?'Cópia em teste':'Referência preservada');
+ el('incident').textContent=r.incident?reasons[r.incident.cause][0]:(allowed?'Nenhum incidente. A cópia continua em teste isolado.':'A cópia não chegou a ser ativada.');
+ el('next').textContent=r.incident?'Responsável · laboratório. '+reasons[r.incident.cause][1]+' A cópia segue bloqueada.':'Nenhum pedido foi executado.';
+ ['fault','approve','reject'].forEach(id=>el(id).disabled=true);
+ el('reset').focus();
+}
+el('reset').onclick=()=>{
+ ['fault','approve','reject'].forEach(id=>el(id).disabled=false);
+ el('log').replaceChildren();el('heading').textContent='Aguardando decisão';el('incident').textContent='A V1 permanece ativa no exercício.';el('next').textContent='';el('fault').focus();
+};
+el('approve').onclick=()=>simulate(true);el('reject').onclick=()=>simulate(false);
+el('candidate').onchange=compare;el('sample').onchange=inspect;
+for(const k of [...d.v3.regressions,...d.v3.fixes])el('sample').add(new Option(k+' · '+(d.v3.fixes.includes(k)?'Correção':'Regressão'),k));
+compare();inspect();
+</script></body></html>
