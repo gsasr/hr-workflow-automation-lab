@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitetura de IA em RH | Gabriel Santa Rosa</title>
+<meta name="description" content="Nove cenários de operações de RH, decisões humanas e governança da IA em um laboratório local.">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero,.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+.hero{background:linear-gradient(110deg,#0c2038 30%,#104657)}
+.hero h1{font-size:clamp(2.25rem,4.8vw,4.65rem);letter-spacing:-.05em}
+h2{max-width:34ch}p{max-width:74ch}.hero p{max-width:48ch}
+.stack{border:1px solid #65959c;border-radius:1rem;padding:1.2rem;background:#0c203880}
+.stack a{display:flex;align-items:center;text-decoration:none;gap:1rem;padding:1rem .2rem;border-bottom:1px solid #4c737e}
+.stack a:last-child{border:0}.stack a:hover b{text-decoration:underline}
+.stack strong{color:var(--lime);font:700 1rem monospace}
+.stack small{display:block;color:#d3ebea}.stack a:focus-visible{outline-color:white}
+.cols{grid-template-columns:1fr 1fr;align-items:start;margin:1.3rem 0}
+label{font-weight:700;display:block}select{margin-top:.4rem}
+.box{background:white;border:1px solid var(--border);border-radius:.7rem;padding:1.2rem;min-width:0}
+.path{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:0;margin:1.5rem 0}
+.path li{position:relative;background:#fff;border-top:4px solid var(--teal);padding:1.1rem;border-radius:6px;min-width:0}
+.path li+li:before{content:'→';position:absolute;left:-1rem;top:40%;color:var(--teal);font-weight:bold}
+.path small{display:block;margin-top:.55rem;color:var(--muted);font-size:.95rem}
+.value{color:var(--teal);font-weight:750;font-size:1.5rem;line-height:1.15;display:block;margin:.6rem 0}
+#trace{padding-left:1.55rem;margin-bottom:0}#trace li{padding:.35rem;border-bottom:1px solid var(--border)}
+#trace li::marker{font-weight:700;color:var(--teal)}
+#trace small{display:block;color:var(--muted)}.callout{border-left:4px solid var(--teal);padding:1rem;background:#e2f4ef}
+article a{font-weight:700;color:var(--teal)}details{margin-top:1rem}summary{cursor:pointer;font-weight:700}
+.stage{display:grid;grid-template-columns:1fr 2fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #b7d1d4}
+.stage p{margin:0}.actions{margin-top:1.2rem}section{overflow-wrap:anywhere}
+@media(max-width:880px){.hero,.cols,.path,.stage,.flows{grid-template-columns:minmax(0,1fr);gap:.9rem}.path li+li:before{content:'↓';top:-1.65rem;left:50%}.hero .stack{padding:.8rem}.stack a{padding:.7rem .2rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><a class="gs-home" href="https://gsasr.github.io/"><span class="gs-seal" aria-hidden="true">GS</span>Gabriel Santa Rosa</a>
+<nav aria-label="Navegação principal"><a href="./">Laboratório de RH</a><a href="#mapa">Processos</a><a href="#controles">Controles</a><a href="#piloto">Piloto</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="kicker">Arquitetura corporativa de IA · RH</p>
+<h1>Quem decide e quem executa?</h1>
+<p>Acompanhe um pedido de RH até o recibo no destino. Veja onde a automação deve parar e como avaliar a IA sem lhe dar autoridade para agir.</p>
+<a class="button primary" href="#mapa">Explorar nove cenários ↓</a></div>
+<div class="stack">
+<p class="kicker">Arquitetura de referência</p>
+<a href="#mapa"><strong>01</strong><span><b>Processos e decisões</b><small>Movimentação, admissão e serviços</small></span></a>
+<a href="#dados"><strong>02</strong><span><b>Integração e dados</b><small>Fila, recibos e recuperação</small></span></a>
+<a href="#controles"><strong>03</strong><span><b>IA em avaliação isolada</b><small>Agentes, desempenho, versões e equidade</small></span></a>
+<a href="#piloto"><strong>04</strong><span><b>Responsabilidade e valor</b><small>Condições para avançar</small></span></a>
+</div></section>
+<section id="mapa" class="band">
+<p class="kicker">Operação sintética · Evidência local</p>
+<h2>Do pedido ao efeito confirmado</h2>
+<div class="cols">
+<label>Processo<select id="process"><option value="movement">Movimentação interna</option><option value="admission">Preparação de admissão</option><option value="service">Serviços de RH</option></select></label>
+<label>Cenário<select id="scenario"></select></label></div>
+<div id="outcome" role="status">Carregando registros…</div>
+<ol class="path" id="path"></ol>
+<div class="cols"><article class="box"><h3 id="owner"></h3><p id="rule"></p><p id="meaning" class="callout"></p><p id="indicator"></p></article>
+<article class="box"><h3>Sequência registrada</h3><ol id="trace"></ol></article></div>
+<p>Os nove cenários executam o controle e o destino do laboratório em dois bancos SQLite temporários, com relógio de teste e papéis simulados. Esta página reproduz os registros. As execuções anteriores via REST e n8n estão na <a href="./#evidencias">mesa de operações</a>.</p>
+</section>
+<section id="dados">
+<p class="kicker">Contratos de dados</p><h2>O que atravessa cada fronteira?</h2>
+<div class="stage"><h3>Entrada → Controle</h3><p>Chave de repetição, processo, tipo, código sintético e unidade. Movimentação e admissão incluem área. O controle valida a política e recusa reutilização da chave com conteúdo diferente.</p></div>
+<div class="stage"><h3>Controle → Integração</h3><p>A fila libera uma tarefa por vez para o trabalhador que a reservou. Na movimentação, somente a aprovação libera o registro. Uma recusa gera apenas notificação.</p></div>
+<div class="stage"><h3>Integração → Destino</h3><p>Identificadores da tarefa e do pedido e nome do destino. O destino registra o efeito uma única vez. Se o recibo se perder, a repetição devolve o comprovante anterior.</p></div>
+<div class="stage"><h3>Avaliação → Painel</h3><p>O painel lê evidências sintéticas. O verificador de IA usa arquivos separados e não recebe acesso aos bancos desta simulação. Nenhuma recomendação do modelo entra na fila operacional.</p></div>
+<details><summary>Integração proposta para uma empresa</summary><p>Um portal autenticado enviaria solicitações ao serviço de controle. Adaptadores ligariam a fila ao sistema de RH, à central de serviços e ao cadastro de acessos. Cada adaptador teria permissões limitadas, resposta verificável e tratamento de exceções. O desenho exige novos testes com as interfaces reais. Não há conexão corporativa neste laboratório.</p></details>
+</section>
+<section id="controles" class="band">
+<p class="kicker">Avaliação separada da operação</p><h2>Por que a IA continua no laboratório?</h2>
+<p>Os controles abaixo reúnem experiências com conjuntos de dados distintos. Os resultados não devem ser somados em uma taxa única. A versão V1 é apenas a referência de comparação.</p>
+<div class="flows">
+<article><h3>Automação</h3><strong class="value">3 processos</strong><p>Regras de negócio, decisões explícitas e reconciliação dos destinos.</p><p><a href="./">Abrir a operação</a></p></article>
+<article><h3>Orquestração</h3><strong class="value">2 agentes</strong><p>LangGraph coordena duas leituras locais do Qwen e consulta a política por MCP. Uma pessoa decide sobre a movimentação.</p><p><a href="agents.html">Comparar abordagens</a></p></article>
+<article><h3>Governança</h3><strong class="value" id="failures"></strong><p>A revisão separou falhas técnicas para suporte. O pedido não deve voltar ao gestor por indisponibilidade interna.</p><p><a href="governance.html">Verificar falhas</a></p></article>
+<article><h3>Desempenho</h3><strong class="value">16 devoluções</strong><p>Nos 36 pedidos do teste, a V2 devolveu indevidamente 16 pedidos válidos. Reduzir a fila do RH pode transferir trabalho ao gestor.</p><p><a href="monitor.html">Simular o custo</a></p></article>
+<article><h3>Versões</h3><strong class="value" id="versions"></strong><p>V2 e V3 ficaram bloqueadas. O exercício de reversão usou uma cópia da referência, sem implantação real.</p><p><a href="lifecycle.html">Testar reversão</a></p></article>
+<article><h3>IA responsável</h3><strong class="value" id="equity"></strong><p>O encaminhamento mudou em pares com marcadores fictícios. Sem os marcadores, seis dos oito pedidos incompletos ainda seguiram.</p><p><a href="responsible.html">Examinar e contestar</a></p></article></div>
+</section>
+<section id="piloto">
+<p class="kicker">Recomendação executiva · Sem uso operacional</p><h2>O que falta para avaliar um piloto?</h2>
+<div class="stage"><h3>1 · Operações de RH</h3><p>Definir motivo e prazo mínimos, exceções e responsável pela revisão. Medir tempo de correção do RH e do solicitante. Acompanhar devoluções e encaminhamentos indevidos separadamente.</p></div>
+<div class="stage"><h3>2 · Dados e tecnologia</h3><p>Antes de receber dados reais, validar identidade, segregação de funções, campos permitidos, retenção e acesso aos registros. Demonstrar recuperação com um destino de homologação.</p></div>
+<div class="stage"><h3>3 · RH e equipe de IA</h3><p>Repetir o ensaio com novos pedidos, avaliação independente e controles neutros. Investigar divergências e impedir avanço se houver risco de decisão sem revisão obrigatória.</p></div>
+<div class="stage"><h3>4 · Patrocinador</h3><p>Revisar riscos residuais, capacidade de contestação e custo total. Se aprovar uma comparação futura, começar em modo paralelo, sem gravar recomendações no sistema de RH.</p></div>
+<p class="callout"><b>Valor a demonstrar.</b> Comparar horas de retrabalho, tempo de conclusão, registros duplicados e entregas sem recibo. Descontar custos de integração, suporte e revisão. O laboratório local não mede economia corporativa.</p>
+<div class="actions"><a class="button primary" href="architecture.json">Nove registros</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/architecture.py">Código executável</a><a class="button" href="https://github.com/gsasr/hr-workflow-automation-lab/blob/main/docs/architecture.md">Diagramas técnicos</a></div>
+</section></main>
+<footer>Gabriel Santa Rosa · RH e tecnologia<a href="./">Voltar ao laboratório</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const labels={
+waiting:['Aguardar aprovação','Sem uma decisão do HRBP, o destino não recebe nenhuma tarefa.'],
+approved:['Aprovar movimentação','O registro precede a notificação. Só o recibo do registro confirma a movimentação.'],
+rejected:['Recusar movimentação','O recibo comprova apenas a notificação. Nenhuma movimentação foi registrada.'],
+admission:['Preparar admissão','TI e Facilities podem ser atendidos em qualquer ordem após o gestor. O treinamento aguarda ambas as confirmações.'],
+blocked:['Interromper após falha de TI','Três falhas colocam a tarefa de TI em quarentena. O treinamento continua bloqueado mesmo com Facilities concluído.'],
+recovered:['Retomar após falha de TI','Um operador simulado libera nova tentativa apenas para TI. As tarefas já confirmadas não são repetidas.'],
+certificate:['Solicitar certificado','O tipo estruturado define o destino de documentos, sem inferência de IA.'],
+lost_receipt:['Perder o recibo financeiro','O destino já havia gravado o efeito. A segunda tentativa recupera o recibo original. Duas tentativas financeiras, um único efeito financeiro.'],
+review:['Revisar pedido sem categoria','O revisor escolhe o cadastro antes de qualquer envio. A classificação automática não resolve a exceção.']};
+const flows={
+movement:['HRBP · decisão sobre movimentação','Pedido de transferência','Política e aprovação','Registro ou recusa','Tempo até decisão e registros sem aprovação.'],
+admission:['Operações de RH · coordenação da admissão','Preparação de admissão','Gestor e dependências','TI, Facilities e treinamento','Tempo até a última confirmação e tarefas em quarentena.'],
+service:['Central de RH · classificação e exceções','Pedido de serviço','Tipo ou revisão humana','Destino especializado','Tempo de resolução e efeitos duplicados por pedido.']};
+const states={completed:'Concluído',blocked:'Bloqueado',in_review:'Em revisão',awaiting_approval:'Aguardando aprovação',in_progress:'Em andamento',rejected:'Recusado'};
+const actions={submit:'Entrada validada',approve:'Aprovação',reject:'Recusa','route-records':'Encaminhamento ao cadastro',confirmed:'Recibo confirmado',unavailable:'Destino indisponível',recover:'Retomada pelo operador',timeout:'Recibo perdido',reconciled:'Recibo recuperado'};
+const targets={hr:'RH',manager:'gestor',it:'TI',facilities:'Facilities',training:'treinamento',notification:'notificação',finance:'financeiro',documents:'documentos',records:'cadastro',approver:'HRBP',reviewer:'revisor','movement-register':'registro da movimentação'};
+function start(data){
+ const a=data.assurance;
+ el('failures').textContent=a.support+' falhas simuladas';
+ el('versions').textContent=a.rollbacks+' reversões';
+ el('equity').textContent=Object.values(a.differences).reduce((x,y)=>x+y,0)+' pares divergentes';
+ function show(){
+  const key=el('scenario').value,s=data.scenarios[key],f=flows[s.process],n=Object.values(s.attempts).reduce((x,y)=>x+y,0);
+  el('outcome').textContent=states[s.state]+' · Tentativas de entrega '+n+' · Efeitos únicos (incluindo notificações) '+s.targets.length+'.';
+  el('path').innerHTML=['Entrada','Controle','Entrega','Resultado'].map((title,i)=>'<li><b>'+title+'</b><small>'+[f[1],f[2],f[3],states[s.state]][i]+'</small></li>').join('');
+  el('owner').textContent=f[0];el('rule').textContent=labels[key][1];
+  el('meaning').textContent='Destinos confirmados · '+(s.targets.map(t=>targets[t]).join(', ')||'nenhum')+'.';
+  el('indicator').textContent='Indicadores propostos · '+f[4];
+  el('trace').innerHTML=s.steps.map(([e,t,state,count])=>'<li>'+actions[e]+(t?' · '+targets[t]:'')+'<small>'+states[state]+' · efeitos acumulados '+count+'</small></li>').join('');
+ }
+ function change(){
+  const p=el('process').value;
+  el('scenario').replaceChildren();
+  for(const [key,s] of Object.entries(data.scenarios))if(s.process===p)el('scenario').add(new Option(labels[key][0],key));
+  el('scenario').value={movement:'approved',admission:'recovered',service:'lost_receipt'}[p];show()
+ }
+ el('process').onchange=change;el('scenario').onchange=show;change();
+}
+fetch('architecture.json').then(r=>r.json()).then(start).catch(()=>el('outcome').textContent='Evidência indisponível. Reabra a página pelo GitHub Pages.');
+</script>
+</body></html>
