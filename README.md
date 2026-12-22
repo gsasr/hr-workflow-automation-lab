@@ -15,6 +15,56 @@ Laboratório pessoal de operações de RH. A aplicação acompanha solicitaçõe
 - [Workflows importáveis](workflows/)
 - [Estudo de caso](site/case.html)
 
+### LLMOps aplicado ao RH · quarta avaliação
+
+[Simular um incidente](https://gsasr.github.io/hr-workflow-automation-lab/lifecycle.html) · [Registro de prompts](site/prompts.json) · [Evidência da V3](site/v3.json) · [Controlador](lifecycle.py) · [Testes de regressão](tests/test_lifecycle.py)
+
+**Manter a V1 como referência do laboratório.** As candidatas ficaram bloqueadas antes da ativação. Os mesmos 84 pedidos sintéticos sustentam uma análise de regressão. O grupo já era conhecido ao criar a V3 e não mede generalização. As duas comparações pareadas foram executadas separadamente. A V1 manteve os votos de referência. Cada conjunto inclui 16 entradas inválidas barradas antes da leitura.
+
+| Versão do revisor | Governança (48) | Desempenho (36) | Acertos (84) | Correções frente à V1 | Regressões frente à V1 |
+|---|---:|---:|---:|---:|---:|
+| V1 · prazo | 41 | 29 | 70 | — | — |
+| V2 · motivo e prazo | 32 | 20 | 52 | 12 | 30 |
+| V3 · validade do prazo | 40 | 27 | 67 | 1 | 4 |
+
+**O que mudou.** A instrução da V3 distingue duração atual de prazo revogado ou em negociação. Mantivemos o grafo, o modelo local e o analista. A [execução pareada](evaluate_v3.py) usa o segundo espaço do monitor original para a candidata e salva os registros com o identificador V3. O verificador confere o manifesto, o contrato da versão e as decisões. O Git registra o histórico. Os hashes permitem verificar consistência local e não constituem uma assinatura independente.
+
+**Critérios.** Reaplicamos os seis critérios da etapa 3 e acrescentamos zero regressões individuais nos 84 casos. O campo expand nos arquivos do monitor cobre os seis primeiros critérios. O controlador recalcula a evidência e acrescenta o sétimo. Um resultado favorável permite apenas solicitar revisão para outro ensaio. A aprovação de versão e a decisão humana sobre uma movimentação são controles distintos. Não existe implantação de agentes em produção.
+
+**Análise da causa.** O analista votou sim nos cinco casos em que o resultado mudou. O revisor passou de não para sim e o supervisor encaminhou os cinco. Em N11, a V3 reconheceu a necessidade e a duração. Em N22, N25, N38 e A42, aceitou pedidos sem duração definida. A42 informa há quanto tempo a oficina fechou, mas deixa o fim do apoio em aberto. É possível atribuir a mudança de rota ao voto do revisor. A causa interna do voto não foi demonstrada. Uma próxima avaliação deve isolar datas históricas e prazos retirados em casos inéditos.
+
+#### Executar e investigar
+
+Use Python 3.12 na raiz. Estes comandos usam a biblioteca padrão e registros locais. O último exemplo grava o relatório somente se o arquivo ainda não existir.
+
+```powershell
+py -3.12 -m unittest discover -s tests
+py -3.12 lifecycle.py
+py -3.12 lifecycle.py --decision reject
+py -3.12 lifecycle.py --decision approve --fault none
+py -3.12 lifecycle.py --decision approve --fault timeout
+py -3.12 lifecycle.py --decision approve --fault decision
+New-Item -ItemType Directory -Force .runtime | Out-Null
+py -3.12 lifecycle.py --decision approve --fault pause --out .runtime/incidente-01.json
+```
+
+Para repetir as 168 avaliações V1/V3 com inferência local, use o ambiente opcional descrito na seção de orquestração. As medições de tempo variam por equipamento. A execução abaixo preserva o relatório publicado.
+
+```powershell
+$py = ".runtime/agents/Scripts/python.exe"
+& $py evaluate_v3.py --model .runtime/qwen.gguf
+& $py lifecycle.py --report .runtime/v3.json
+```
+
+#### Procedimento de incidente simulado
+
+1. O controlador aceita exclusivamente uma cópia idêntica da V1 e uma decisão explícita no ensaio. O comando approve é uma entrada de teste, sem autenticação de usuário.
+2. Uma falha de resposta, uma pausa humana ausente ou uma rota divergente no pedido N31 retém a resposta e transfere a referência ativa em memória de volta à V1. Os defeitos são injetados na reprodução dos registros. Nenhum trabalhador externo recebe tarefas.
+3. O responsável pelo laboratório revisa a sequência, o código da falha, o pedido e o resultado esperado. Verifica a política de pausa, a disponibilidade ou os votos conforme a falha. Preserva o relatório antes de repetir.
+4. O controlador confere o prompt e os 84 registros da referência. Evidência divergente interrompe a recuperação. A cópia permanece bloqueada nessa sessão mesmo após verificação. Uma nova execução cria outro ambiente isolado. A simulação não comprova a recuperação de um serviço real.
+
+O GitHub Actions executa os testes sobre os arquivos registrados, sem baixar pesos. A página reproduz os eventos do controlador. Os [testes da página](tests/test_release_page.py) verificam o vínculo entre prompts, casos, critérios e eventos.
+
 ### Observabilidade e desempenho · terceira avaliação
 
 [Comparar versões, simular alertas e calcular ROI](https://gsasr.github.io/hr-workflow-automation-lab/monitor.html) · [Protocolo e pedidos](monitoring.json) · [Monitor](monitor.py) · [Registros](site/monitor.json) · [Testes](tests/test_monitor.py)
@@ -157,4 +207,4 @@ A personal HR operations lab covering organizational movements, admission readin
 
 Use Node.js **24.12.0** and Python **3.14.0**. The PowerShell commands above install the locked dependencies, import and run the workflows in an isolated n8n instance, execute contract tests and serve the demo locally. Add `--manual` to confirm approval and review decisions at the keyboard. The automated suite exercises the same authorization and decision paths with test inputs.
 
-Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The [governance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) covers a separate set of 48 new cases, six simulated failures and adjustable rework estimates. The [performance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/monitor.html) compares two reviewer prompts on paired synthetic requests. It includes batch alerts and a hypothetical ROI calculator. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
+Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The [governance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) covers a separate set of 48 new cases, six simulated failures and adjustable rework estimates. The [performance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/monitor.html) compares two reviewer prompts on paired synthetic requests. It includes batch alerts and a hypothetical ROI calculator. The [LLMOps simulator](https://gsasr.github.io/hr-workflow-automation-lab/lifecycle.html) compares three prompt versions and replays an isolated rollback exercise. The website uses recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
