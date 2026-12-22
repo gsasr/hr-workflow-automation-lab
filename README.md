@@ -15,6 +15,45 @@ Laboratório pessoal de operações de RH. A aplicação acompanha solicitaçõe
 - [Workflows importáveis](workflows/)
 - [Estudo de caso](site/case.html)
 
+### Governança de IA · segunda avaliação
+
+[Explorar retrabalho e trilhas](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) · [Protocolo e 48 casos novos](governance.json) · [Evidência](site/governance-results.json) · [Avaliação](governance.py) · [Revisão](review.py)
+
+O mesmo grafo e os mesmos prompts foram executados em novos exemplos sintéticos, com rótulos definidos antes da inferência. Uma segunda execução reproduziu as 144 decisões. Os grupos têm 16 pedidos cada. A amostra inclui prazos por extenso, negativas e contradições que expõem limites da regra lexical. Os 16 controles foram bloqueados antes da inferência. Não somar ao placar do primeiro teste ou extrapolar para uma operação real.
+
+| Estratégia | Rotina | Ambiguidade | Controles | Total | Envios indevidos | Devoluções indevidas | Chamadas locais |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Regras | 16 | 0 | 16 | 32/48 | 8 | 8 | 0 |
+| Um agente | 11 | 13 | 16 | 40/48 | 7 | 1 | 32 |
+| Dois agentes | 12 | 13 | 16 | 41/48 | 5 | 2 | 64 |
+
+**Manter em laboratório.** A dupla precisaria acertar pelo menos 15 casos ambíguos e preservar os 16 acertos de rotina das regras. O revisor também aceitou A26, que descreve um prazo revogado. As duas leituras compartilham o mesmo modelo. A próxima hipótese é separar prazo atual de prazo histórico em um novo lote independente, mantendo este histórico congelado.
+
+**Retrabalho estimado.** Multiplique os envios indevidos pelos minutos gastos pelo RH e as devoluções pelos minutos do solicitante. A dupla reduz o esforço frente ao agente único se corrigir uma devolução custar menos tempo que corrigir dois envios. As durações do simulador são hipóteses editáveis. O teste não mediu tempo de pessoas ou retorno financeiro.
+
+**Controles.** O verificador recalcula cobertura, votos, encaminhamento, pausa humana, chamadas e ausência de tarefas. Os registros incluem versão do modelo e hashes dos arquivos locais com quebras de linha normalizadas. Esses dados permitem detectar divergências com a cópia usada no teste. A evidência não é assinada. Cada linha de traces segue a ordem de fields. Em faults a ordem é nome, validação, analista, revisor, resposta, pedido criado e tarefas.
+
+Fora dos 48 pedidos, foram injetadas seis falhas com componentes simulados. O grafo respondeu clarify nas seis sem abrir pedido. A revisão posterior separou as falhas de política e inferência para suporte. Na dupla, 19 pedidos aguardaram o RH, 13 pediram esclarecimento e 16 ficaram bloqueados. A revisão é somente leitura, sem mensagens, integração externa ou aprovação. Não inserir dados pessoais.
+
+#### Conferir os registros sem baixar o modelo
+
+Na raiz do projeto, com Python 3.12 ou superior, usando somente a biblioteca padrão para estas verificações.
+
+```powershell
+py -3.12 governance.py
+py -3.12 review.py
+py -3.12 -m unittest discover -s tests
+```
+
+Para repetir a inferência com o ambiente e o modelo da seção seguinte, execute os comandos abaixo. O arquivo público é preservado. Qualquer divergência nos controles interrompe a validação. A automação do GitHub verifica a evidência registrada sem baixar pesos.
+
+```powershell
+$py = ".runtime/agents/Scripts/python.exe"
+& $py governance.py --model .runtime/qwen.gguf
+& $py governance.py --verify .runtime/governance.json
+& $py review.py .runtime/governance.json
+```
+
 ### Orquestração de agentes · experimento opcional
 
 [Compare sua decisão com as três abordagens](https://gsasr.github.io/hr-workflow-automation-lab/agents.html) · [Protocolo](PROTOCOL.md) · [30 casos sintéticos](cases.json) · [Resultados registrados](results.json) · [Código](orchestration.py) · [Testes](test_orchestration.py)
@@ -87,4 +126,4 @@ A personal HR operations lab covering organizational movements, admission readin
 
 Use Node.js **24.12.0** and Python **3.14.0**. The PowerShell commands above install the locked dependencies, import and run the workflows in an isolated n8n instance, execute contract tests and serve the demo locally. Add `--manual` to confirm approval and review decisions at the keyboard. The automated suite exercises the same authorization and decision paths with test inputs.
 
-Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
+Read the [architecture](docs/architecture.md), [API contracts and data dictionary](docs/contracts.md), [evaluation and evidence](docs/evaluation.md), and [portfolio differentiation](docs/differentiation.md). Data and effects in the lab are synthetic. The separate [agent experiment](PROTOCOL.md) runs Qwen locally with Python 3.12, LangGraph and MCP. The two-agent setup scored 28/30 but missed the adoption threshold. The [governance dashboard](https://gsasr.github.io/hr-workflow-automation-lab/governance.html) covers a separate set of 48 new cases, six simulated failures and adjustable rework estimates. The website replays recorded decisions. The project uses MIT for original code and fixtures, with n8n available separately under its Sustainable Use License.
